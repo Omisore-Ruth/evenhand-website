@@ -4,7 +4,8 @@ import { Canvas, useFrame, type RootState } from "@react-three/fiber";
 import { useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { House } from "./House";
-import { C, Hand, Person, Pill, type V3 } from "./kit";
+import { Hand, type V3 } from "./kit";
+import { Person, type Mood } from "./Person";
 
 /** The page writes to this and the scene reads it every frame, so scrolling never re-renders React. */
 export type Drive = { progress: number; spin: number; nudge: number; x: number; y: number };
@@ -31,7 +32,8 @@ const a = new THREE.Vector3(), b = new THREE.Vector3(), look = new THREE.Vector3
 
 /** Shrinks away and grows back at the next spot, so nobody walks through a wall. */
 function Mover({ kind, live }: { kind: "carer" | "mom"; live: RefObject<{ stop: number }> }) {
-  const group = useRef<THREE.Group>(null), sit = useRef<THREE.Group>(null), stand = useRef<THREE.Group>(null), arm = useRef<THREE.Group>(null);
+  const group = useRef<THREE.Group>(null), sit = useRef<THREE.Group>(null), stand = useRef<THREE.Group>(null), arm = useRef<THREE.Group>(null), hello = useRef<THREE.Group>(null);
+  const mood = useRef<Mood>("smile");
   const now = useRef({ stop: 0, size: 1 });
   useFrame(({ clock }, dt) => {
     const g = group.current;
@@ -46,15 +48,18 @@ function Mover({ kind, live }: { kind: "carer" | "mom"; live: RefObject<{ stop: 
     g.rotation.y = spot.turn;
     g.scale.setScalar(Math.max(0.001, ease(s.size)));
     sit.current.visible = !!spot.seated;
-    stand.current.visible = !spot.seated;
-    if (arm.current) arm.current.rotation.z = spot === porch ? 2.5 + Math.sin(clock.elapsedTime * 6) * 0.25 : 0.35;
+    const waving = !!hello.current && spot === porch;
+    stand.current.visible = !spot.seated && !waving;
+    if (hello.current) hello.current.visible = waving;
+    if (arm.current) arm.current.rotation.z = Math.sin(clock.elapsedTime * 7) * 0.22 + 0.12;
+    // Laughing over the card game, and when she says hello or goodbye.
+    mood.current = kind === "carer" ? (spot === porch ? "happy" : "smile") : s.stop === 4 ? "happy" : "smile";
   });
-  const wave = <group ref={arm} position={[0.15, 0.96, 0.03]}><Pill at={[0, -0.17, 0]} r={0.055} h={0.24} color={C.plum} /><Pill at={[0, -0.36, 0]} r={0.05} h={0.02} color={C.skin} /></group>;
   const who = kind === "carer" ? "caregiver" : "mom";
   return (
     <group ref={group}>
-      <group ref={sit}><Person kind={who} seated /></group>
-      <group ref={stand}><Person kind={who} wave={kind === "carer" ? wave : undefined} /></group>
+      <group ref={sit}><Person kind={who} seated mood={mood} /></group>
+      {kind === "carer" ? <><group ref={stand}><Person kind={who} mood={mood} /></group><group ref={hello}><Person kind={who} mood={mood} arm={arm} /></group></> : <group ref={stand}><Person kind={who} mood={mood} /></group>}
     </group>
   );
 }
@@ -107,9 +112,9 @@ function World({ drive, onReady }: { drive: RefObject<Drive>; onReady: () => voi
 
   return (
     <>
-      <hemisphereLight args={["#ffffff", "#f3ddd2", 2.35]} />
-      <directionalLight position={[1, 2, 12]} intensity={0.75} />
-      <directionalLight ref={sun} intensity={1.35} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0006} shadow-normalBias={0.03} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-6} shadow-camera-far={32} />
+      <hemisphereLight args={["#ffffff", "#f6e0d8", 1.95]} />
+      <directionalLight position={[1, 2, 12]} intensity={0.5} />
+      <directionalLight ref={sun} intensity={1.75} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0006} shadow-normalBias={0.03} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-6} shadow-camera-far={32} />
       <group ref={hand}><Hand from={-4.3} bend={2.1} tip={5} y={-1.35} rise={2.7} r={0.5} /></group>
       <group ref={table}><House /><Mover kind="carer" live={live} /><Mover kind="mom" live={live} /></group>
     </>

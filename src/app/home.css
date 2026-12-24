@@ -4,7 +4,7 @@
 @keyframes ring{0%,100%{transform:none}25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
 @keyframes light{from{opacity:0}}
 @keyframes tick{from{stroke-dashoffset:24}}
-@keyframes wave{50%{transform:rotate(16deg)}}
+@keyframes hop{50%{transform:translateY(-6px) rotate(3deg)}}
 
 .home{
 .w{width:min(1200px,100% - 40px);margin-inline:auto}
@@ -84,18 +84,19 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .st4{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
 .st4 .ic{display:block;width:min(100%,170px);margin-bottom:20px;overflow:visible;transform:rotate(-14deg);transform-origin:50% 90%;transition:transform .8s var(--spring)}
 .st4 .go .ic{transform:none}
+.st4 li:not(:last-child) .ic{filter:drop-shadow(1.5px 0 0 var(--color-plum-deep)) drop-shadow(-1.5px 0 0 var(--color-plum-deep)) drop-shadow(0 1.5px 0 var(--color-plum-deep)) drop-shadow(0 -1.5px 0 var(--color-plum-deep))}
 .st4 li:nth-child(2) .ic{transition-delay:.15s}
 .st4 li:nth-child(3) .ic{transition-delay:.3s}
 .st4 li:nth-child(4) .ic{transition-delay:.45s}
 .st4 .tick{fill:none;stroke:var(--color-brick);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24}
 .st4 .ring{transform-origin:119px 128px}
-.st4 .wave{transform-origin:112px 112px}
+.st4 .hop{transform-origin:80px 138px}
 .st4 .go .ring{animation:ring .7s .8s 2}
 .st4 .go .light{animation:light .5s 1s backwards}
 .st4 .go .tick{animation:tick .35s 1.2s ease-out backwards}
 .st4 .go .tick+.tick{animation-delay:1.5s}
 .st4 .go .tick+.tick+.tick{animation-delay:1.8s}
-.st4 .go .wave{animation:wave .8s 1.3s 2 ease-in-out}
+.st4 .go .hop{animation:hop .6s 1.1s 2 ease-in-out}
 .st4 p{margin-top:8px}
 @media(max-width:860px){.st4{grid-template-columns:minmax(0,1fr);gap:28px}
 .st4 li{display:grid;grid-template-columns:84px 1fr;gap:20px}

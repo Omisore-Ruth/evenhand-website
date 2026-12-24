@@ -41,22 +41,10 @@ const icons: ReactNode[] = [
       <path d="M121 50a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9h-14z" fill="#c4472f" />
     </g>
   </>,
-  // First visit: the caregiver, waving
+  // First visit: the caregiver from the 3D house, waving
   <>
-    <g className="move wave">
-      <path d="M112 112L130 72" stroke="#5b3556" strokeWidth="17" strokeLinecap="round" />
-      <circle cx="134" cy="59" r="10" fill="#a05a40" />
-    </g>
-    <path d="M32 132c0-34 16-50 44-50s44 16 44 50z" fill="#43243f" />
-    <path d="M67 70h18v17q-9 9-18 0z" fill="#8a4b35" />
-    <path d="M55 50c0-17 8-26 21-26s21 9 21 26-8 29-21 29-21-12-21-29z" fill="#a05a40" />
-    <path d="M52 53c-4-25 7-36 24-36s28 11 24 36c-4-13-12-20-25-21-11 2-19 9-23 21z" fill="#2f172c" />
-    <circle cx="76" cy="15" r="9" fill="#2f172c" />
-    <circle cx="68" cy="53" r="2.2" fill="#2f172c" /><circle cx="84" cy="53" r="2.2" fill="#2f172c" />
-    <path d="M69 63q7 7 14 0" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-    <path d="M61 86q15 15 30 0l5 7q-20 20-40 0z" fill="#c4472f" />
-    <rect x="44" y="108" width="22" height="15" rx="3" fill="#fff" />
-    <path d="M49 115.5h12" stroke="#c4472f" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="80" cy="76" r="58" fill="#f5b942" />
+    <image className="move hop" href="/art/caregiver-wave.webp" x="10" y="4" width="140" height="134" />
   </>,
 ];
 
