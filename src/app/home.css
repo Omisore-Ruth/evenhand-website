@@ -1,6 +1,10 @@
 /* The homepage. Everything that moves tips first, then comes level, like the logo. */
 @keyframes up{from{transform:translateY(150px)}}
 @keyframes gr{from{transform:scaleY(0)}}
+@keyframes ring{0%,100%{transform:none}25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
+@keyframes light{from{opacity:0}}
+@keyframes tick{from{stroke-dashoffset:24}}
+@keyframes wave{50%{transform:rotate(16deg)}}
 
 .home{
 .w{width:min(1200px,100% - 40px);margin-inline:auto}
@@ -78,20 +82,25 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @media(max-width:860px){.vs{grid-template-columns:minmax(0,1fr);border-radius:24px}
 .vt .vp{min-height:5em}}
 .st4{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
-.st4 .mk{width:min(100%,190px);display:block;margin-bottom:22px;--a:-34deg}
-.st4 .mk .h{stroke-dasharray:130;stroke-dashoffset:130;transition:stroke-dashoffset 1s}
-.st4 li.go .h{stroke-dashoffset:0}
-.st4 li.go .mk{--a:var(--e)}
-.st4 li:nth-child(2) path{transition-delay:.18s}
-.st4 li:nth-child(3) path{transition-delay:.36s}
-.st4 li:nth-child(4) path{transition-delay:.54s}
+.st4 .ic{display:block;width:min(100%,170px);margin-bottom:20px;overflow:visible;transform:rotate(-14deg);transform-origin:50% 90%;transition:transform .8s var(--spring)}
+.st4 .go .ic{transform:none}
+.st4 li:nth-child(2) .ic{transition-delay:.15s}
+.st4 li:nth-child(3) .ic{transition-delay:.3s}
+.st4 li:nth-child(4) .ic{transition-delay:.45s}
+.st4 .tick{fill:none;stroke:var(--color-brick);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24}
+.st4 .ring{transform-origin:119px 128px}
+.st4 .wave{transform-origin:112px 112px}
+.st4 .go .ring{animation:ring .7s .8s 2}
+.st4 .go .light{animation:light .5s 1s backwards}
+.st4 .go .tick{animation:tick .35s 1.2s ease-out backwards}
+.st4 .go .tick+.tick{animation-delay:1.5s}
+.st4 .go .tick+.tick+.tick{animation-delay:1.8s}
+.st4 .go .wave{animation:wave .8s 1.3s 2 ease-in-out}
 .st4 p{margin-top:8px}
 @media(max-width:860px){.st4{grid-template-columns:minmax(0,1fr);gap:28px}
 .st4 li{display:grid;grid-template-columns:84px 1fr;gap:20px}
-.st4 .mk{width:84px;margin:0}
-.st4 li path{transition-delay:0s!important}}
-@media(prefers-reduced-motion:reduce){.st4 .mk .h{stroke-dashoffset:0}
-.st4 .mk{--a:var(--e)}}
+.st4 .ic{width:84px;margin:0;transition-delay:0s!important}}
+@media(prefers-reduced-motion:reduce){.st4 .ic{transform:none}}
 .door{background:var(--color-rose);padding:0;overflow:clip}
 .dr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,6vw,90px);align-items:center}
 .dw{align-self:end;perspective:1300px;perspective-origin:50% 100%;position:relative;width:min(100%,360px);margin:56px auto 0;aspect-ratio:36/52}
