@@ -34,13 +34,13 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 items-start justify-between gap-4 min-h-12 cursor-pointer py-5 text-left text-xl leading-snug font-bold hover:underline disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180",
+          "flex flex-1 items-start justify-between gap-4 min-h-12 cursor-pointer py-5 text-left text-xl leading-snug font-bold text-plum hover:underline disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180",
           className
         )}
         {...props}
       >
         {children}
-        <ChevronDownIcon className="pointer-events-none size-6 shrink-0 text-plum transition-transform duration-200" />
+        <ChevronDownIcon className="pointer-events-none size-6 shrink-0 text-brick transition-transform duration-500 ease-(--spring)" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

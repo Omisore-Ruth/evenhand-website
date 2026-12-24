@@ -14,7 +14,7 @@ export default function PayingForCare() {
       <PageIntro title="What pays for care at home, and what doesn’t" crumbs={[{ name: "Paying for care", href: "/paying-for-care" }]}>
         <p>Many families expect Medicare to pay for daily help, and find out late that it doesn’t. Here are the basics, so you can plan.</p>
       </PageIntro>
-      <nav aria-label="On this page" className="wrap pb-10">
+      <nav aria-label="On this page" className="wrap py-6">
         <ul className="flex flex-wrap gap-x-8">
           {payers.map((p) => <li key={p.id}><a href={`#${p.id}`} className="text-link inline-flex min-h-11 items-center">{p.name}</a></li>)}
         </ul>

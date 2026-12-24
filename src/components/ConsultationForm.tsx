@@ -11,7 +11,7 @@ import { submitConsultation } from "@/server/consultation";
 
 const idle: ConsultationState = { status: "idle" };
 
-export function ConsultationForm({ phone }: { phone: string | null }) {
+export function ConsultationForm({ phone, who }: { phone: string | null; who?: Consultation["careFor"] }) {
   const [state, action, sending] = useActionState(submitConsultation, idle);
   const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -25,6 +25,11 @@ export function ConsultationForm({ phone }: { phone: string | null }) {
     const who = new URLSearchParams(window.location.search).get("for");
     if (who && who in careFor) setValue("careFor", who as Consultation["careFor"]);
   }, [setValue]);
+
+  // On the homepage, the care finder answers this question first.
+  useEffect(() => {
+    if (who) setValue("careFor", who);
+  }, [who, setValue]);
 
   useEffect(() => {
     if (state.status !== "idle") resultRef.current?.focus();

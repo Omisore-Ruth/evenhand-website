@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const careFor = { parent: "My parent", spouse: "My spouse", myself: "Myself", patient: "A patient", other: "Someone else" } as const;
-export const callTimes = { any: "Any time", morning: "Morning", afternoon: "Afternoon", evening: "Evening" } as const;
+export const callTimes = { any: "Any time", morning: "Morning", afternoon: "Afternoon", evening: "4 to 6 pm" } as const;
 
 const keys = <T extends object>(o: T) => Object.keys(o) as [Extract<keyof T, string>];
 

@@ -14,7 +14,7 @@ export default function Apply() {
       <PageIntro title="Apply for a job" crumbs={[{ name: "Careers", href: "/careers" }, { name: "Apply", href: "/careers/apply" }]}>
         <p>Seven quick questions. You don’t need a resume or an account.</p>
       </PageIntro>
-      <div className="wrap grid gap-x-20 gap-y-14 pb-section lg:grid-cols-[1.6fr_1fr]">
+      <div className="wrap grid gap-x-20 gap-y-14 pt-14 pb-section lg:grid-cols-[1.6fr_1fr]">
         <section aria-labelledby="form-title">
           <h2 id="form-title" className="mb-6 text-[2rem]">About you</h2>
           <ApplicationForm phone={site.phone} reply={hiringSteps[1].text} />

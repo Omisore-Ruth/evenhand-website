@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CallButton, RequestButton } from "@/components/Actions";
 import { Copy } from "@/components/Copy";
 import { FaqList } from "@/components/FaqList";
+import { CareFinder } from "@/components/home/CareFinder";
+import { FrontDoor } from "@/components/home/FrontDoor";
+import { Hero } from "@/components/home/Hero";
+import { HomeForm } from "@/components/home/HomeForm";
+import { LevelSteps } from "@/components/home/LevelSteps";
+import { MorningVisit } from "@/components/home/MorningVisit";
+import { WhoName, WhoProvider } from "@/components/home/who";
+import { WhoPays } from "@/components/home/WhoPays";
 import { JsonLd } from "@/components/JsonLd";
-import { NextStep } from "@/components/NextStep";
-import { Photo } from "@/components/Photo";
-import { WhoNeedsCare } from "@/components/WhoNeedsCare";
-import { site } from "@/config/site";
+import { callHref, hoursText, phoneText, site } from "@/config/site";
 import { homeFaqs } from "@/data/faqs";
 import { locations } from "@/data/locations";
 import { payers } from "@/data/payers";
-import { services } from "@/data/services";
 import { careSteps } from "@/data/steps";
 import { needs } from "@/lib/needs";
 import { businessSchema, pageMeta } from "@/lib/seo";
+import "./home.css";
 
 export const metadata: Metadata = {
   ...pageMeta(
@@ -25,127 +29,71 @@ export const metadata: Metadata = {
   title: { absolute: `Home care and nursing in ${site.region}, MD | ${site.name}` },
 };
 
+const checks = [
+  { title: "We’ve met them", text: "Face to face, before they’re hired." },
+  { title: "We’ve called the people they worked for", text: "And run a criminal background check." },
+  { title: "We’ve checked the license", text: "For every nurse and therapist, with the state." },
+  { title: "You’ve met them too", text: "Before the first visit. If it isn’t right, we look again." },
+];
+
 export default function Home() {
   return (
-    <>
+    <WhoProvider>
       <JsonLd data={businessSchema()} />
+      <div className="home">
+        <Hero region={site.region} />
+        <CareFinder />
+        <MorningVisit />
 
-      {/* On large screens the photo stands at the edge of the plum "table". */}
-      <div className="relative">
-        <section className="wrap">
-          <div className="pt-8 pb-10 lg:w-[56%] lg:pt-16 lg:pb-20">
-            <h1>Nursing, therapy and daily help at home in {site.region}</h1>
-            <p className="read mt-6 text-xl">
-              For parents, partners and anyone who wants to stay in their own home, and could use a hand to do it.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <RequestButton />
-              <CallButton />
+        <section>
+          <div className="w">
+            <div className="vh">
+              <h2>Four steps to steady</h2>
+              <Link className="text-link inline-flex min-h-11 items-center" href="/how-care-starts">What happens at each step</Link>
+            </div>
+            <LevelSteps steps={careSteps} />
+          </div>
+        </section>
+
+        <section className="door">
+          <div className="w dr">
+            <FrontDoor />
+            <div>
+              <h2>Know who’s at the door</h2>
+              <ul className="ck">{checks.map((c) => <li key={c.title}><b>{c.title}</b>{c.text}</li>)}</ul>
+              <p className="empty:hidden"><Copy>{needs("confirm these checks, and add any others such as driving record or TB test", "")}</Copy></p>
             </div>
           </div>
         </section>
-        <Photo id="hero" priority sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/3] lg:absolute lg:top-0 lg:right-0 lg:bottom-14 lg:aspect-auto lg:w-[37%] lg:rounded-l-lg" />
-        <section className="on-plum bg-plum text-white">
-          <div className="wrap">
-            <div className="py-12 lg:w-[56%] lg:py-16">
-              <h2 id="who" className="text-white">Who needs care?</h2>
-              <div className="mt-7"><WhoNeedsCare /></div>
+
+        <section>
+          <div className="w">
+            <h2>Who pays for what</h2>
+            <WhoPays payers={payers.map(({ id, name, yes, no }) => ({ id, name: id === "insurance" ? "Insurance" : name, yes, no }))} />
+            <p className="pn">Rules change, and plans differ. We check yours with you before care starts. <Link className="text-link" href="/paying-for-care">More about paying for care</Link></p>
+          </div>
+        </section>
+
+        <section className="bg-mist">
+          <div className="w grid gap-x-20 gap-y-8 lg:grid-cols-[1fr_1.8fr]">
+            <h2>Before you call</h2>
+            <FaqList faqs={homeFaqs} />
+          </div>
+        </section>
+
+        <section id="talk" className="bg-marigold">
+          <div className="w grid items-start gap-x-20 gap-y-10 lg:grid-cols-2">
+            <div>
+              <h2>Let’s talk about <WhoName /></h2>
+              <a href={callHref} className="mt-7 inline-block font-heading text-[clamp(2.25rem,4.6vw,3.6rem)] leading-none font-bold tracking-[-0.03em] text-plum underline decoration-4 underline-offset-8"><Copy>{phoneText}</Copy></a>
+              <p className="mt-5"><Copy>{hoursText}</Copy></p>
+              <p className="read mt-5">We visit homes in {locations.map((l, i) => <span key={l.slug}>{i > 0 && (i === locations.length - 1 ? " and " : ", ")}<Link className="font-bold text-plum underline underline-offset-4" href={`/areas/${l.slug}`}>{l.name}</Link></span>)}. Somewhere else in {site.region}? Ask us.</p>
+              <p className="mt-5"><strong>In an emergency, call 911.</strong></p>
             </div>
+            <div className="rounded-[30px] bg-white p-6 sm:p-10"><HomeForm phone={site.phone} /></div>
           </div>
         </section>
       </div>
-
-      <section className="wrap grid gap-12 py-section lg:grid-cols-[1.5fr_1fr] lg:gap-20">
-        <div>
-          <h2>What’s going on at home?</h2>
-          <ul className="mt-8 border-t border-line">
-            {services.map((s) => (
-              <li key={s.slug} className="border-b border-line">
-                <Link href={`/services/${s.slug}`} className="group block py-5">
-                  <span className="block font-heading text-[1.6rem] leading-tight font-bold tracking-[-0.02em] text-plum decoration-marigold decoration-4 underline-offset-[6px] group-hover:underline md:text-[1.9rem]">{s.situation}</span>
-                  <span className="mt-1.5 block">{s.name}: {s.summary.charAt(0).toLowerCase() + s.summary.slice(1)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <Photo id="situations" sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/3] rounded-lg lg:aspect-auto lg:min-h-full" />
-      </section>
-
-      <section className="bg-mist py-section">
-        <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-          <div>
-            <h2 className="max-w-[12ch]">How care starts</h2>
-            <p className="read mt-5">Four steps, and you can stop after any of them.</p>
-            <p className="mt-4"><Link className="text-link inline-flex min-h-11 items-center" href="/how-care-starts">What happens at each step</Link></p>
-          </div>
-          <ol className="space-y-9">
-            {careSteps.map((step, i) => (
-              <li key={step.title} className="grid grid-cols-[3.25rem_1fr] gap-3">
-                <span aria-hidden="true" className="font-heading text-5xl leading-none font-extrabold text-plum">{i + 1}</span>
-                <div><h3>{step.title}</h3><p className="read mt-2">{step.short}</p></div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section>
-        <Photo id="screening" sizes="100vw" className="aspect-[4/3] md:aspect-[5/2]" />
-        <div className="wrap py-section">
-          <h2 className="max-w-[20ch]">Who comes through your door</h2>
-          <div className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-2">
-            <div className="read prose-stack">
-              <h3>Before we hire someone</h3>
-              <p>We meet them, call the people they’ve worked for, and run a criminal background check. For nurses and therapists we also check the license with the state.</p>
-              <p className="empty:hidden"><Copy>{needs("confirm these checks, and add any others such as driving record or TB test", "")}</Copy></p>
-            </div>
-            <div className="read prose-stack">
-              <h3>Before we send them to you</h3>
-              <p>We ask about more than tasks. Do you have a dog? Is Dad a talker? Does Mom like the radio on? Then we suggest someone, and you meet before the first visit.</p>
-              <p>If it isn’t right, tell us and we’ll look again.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-line">
-        <div className="wrap py-section">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-            <h2>How do people pay for it?</h2>
-            <Link className="text-link inline-flex min-h-11 items-center" href="/paying-for-care">More about paying for care</Link>
-          </div>
-          <dl className="mt-8 border-t border-line">
-            {payers.map((p) => (
-              <div key={p.id} className="grid gap-x-10 gap-y-1 border-b border-line py-5 md:grid-cols-[1fr_2fr]">
-                <dt className="text-xl font-bold text-plum">{p.name}</dt>
-                <dd className="read">{p.short}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="on-plum bg-plum py-section text-white">
-        <div className="wrap">
-          <h2 className="text-white">Where we work</h2>
-          <ul className="mt-6 flex flex-col gap-y-1 md:flex-row md:flex-wrap md:gap-x-12">
-            {locations.map((l) => (
-              <li key={l.slug}>
-                <Link href={`/areas/${l.slug}`} className="inline-flex min-h-14 items-center font-heading text-[1.75rem] leading-tight font-bold tracking-[-0.02em] underline decoration-marigold decoration-2 underline-offset-8 hover:decoration-4 md:text-[2.25rem]">{l.name}</Link>
-              </li>
-            ))}
-          </ul>
-          <p className="read mt-6">Somewhere else in {site.region}? Ask. We’ll tell you plainly if we can’t get there.</p>
-        </div>
-      </section>
-
-      <section className="wrap grid gap-10 py-section lg:grid-cols-[1fr_1.7fr] lg:gap-20">
-        <h2 className="max-w-[12ch]">Questions families often ask</h2>
-        <FaqList faqs={homeFaqs} />
-      </section>
-
-      <NextStep title="Not sure what to ask for? Call anyway." text="“I don’t know where to begin” is a fine way to start. We’ll take it from there." />
-    </>
+    </WhoProvider>
   );
 }

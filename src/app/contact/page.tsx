@@ -15,7 +15,7 @@ export default function Contact() {
       <PageIntro title="Request a consultation" crumbs={[{ name: "Request a consultation", href: "/contact" }]}>
         <p>Answer six short questions and we’ll call you back. If you’d rather talk now, call us.</p>
       </PageIntro>
-      <div className="wrap grid gap-x-20 gap-y-14 pb-section lg:grid-cols-[1.4fr_1fr]">
+      <div className="wrap grid gap-x-20 gap-y-14 pt-14 pb-section lg:grid-cols-[1.4fr_1fr]">
         <section aria-labelledby="form-title">
           <h2 id="form-title" className="mb-6 text-[2rem]">Ask us to call you</h2>
           <ConsultationForm phone={site.phone} />

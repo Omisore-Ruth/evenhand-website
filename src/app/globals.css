@@ -5,13 +5,19 @@
 @theme {
   --color-plum: #43243f;
   --color-plum-deep: #2f172c;
-  --color-marigold: #f2b33d;
+  --color-marigold: #f5b942;
   --color-marigold-deep: #e39f1f;
-  --color-mist: #eef3f1;
+  --color-mist: #f3eaf1;
   --color-ink: #2a2229;
-  --color-line: #cbd3d0;
+  --color-line: #d8cad5;
   --color-error: #a11932;
-  --color-photo: #ddd3db;
+  --color-rose: #f3d3cb;
+  --color-brick: #c4472f;
+  --color-leaf: #3f7565;
+  --color-wall: #f6e4df;
+  --color-floor: #c98f6b;
+
+  --radius-lg: 1.25rem;
 
   --font-sans: var(--font-body), Verdana, sans-serif;
   --font-heading: var(--font-display), "Trebuchet MS", sans-serif;
@@ -24,21 +30,22 @@
   --text-xl--line-height: 1.5;
   --text-h3: 1.5rem;
   --text-h3--line-height: 1.25;
-  --text-h2: clamp(2rem, 1.5rem + 2.2vw, 3.125rem);
-  --text-h2--line-height: 1.08;
+  --text-h2: clamp(2.125rem, 1.5rem + 2.3vw, 3.375rem);
+  --text-h2--line-height: 1.05;
   --text-h1: clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);
   --text-h1--line-height: 1.02;
 
-  --container-page: 76rem;
+  --container-page: 79rem;
   --container-read: 35rem;
   --spacing-section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
 }
 
 @layer base {
-  html { scroll-padding: 1.5rem 0 7rem; }
+  :root { --spring: cubic-bezier(.3, 1.5, .5, 1); }
+  html { scroll-behavior: smooth; scroll-padding: 6rem 0 7rem; }
   body { @apply bg-white font-sans text-base text-ink antialiased; }
   h1, h2, h3 { @apply font-heading text-plum; text-wrap: balance; }
-  h1, h2 { font-weight: 750; letter-spacing: -0.03em; }
+  h1, h2 { font-weight: 720; letter-spacing: -0.025em; }
   h1 { @apply text-h1; }
   h2 { @apply text-h2; }
   h3 { @apply text-h3; font-weight: 700; letter-spacing: -0.01em; }
@@ -54,6 +61,34 @@
   .plain-list { @apply list-disc space-y-2 pl-6 marker:text-plum; }
 }
 
+/* The logo: an equals sign whose lower line becomes a hand. --a tips the top line. */
+.mk path { fill: none; stroke: var(--color-plum); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.mk .t { stroke: var(--mt, #f2a922); transform-box: fill-box; transform-origin: 50% 50%; transform: rotate(var(--a, 0deg)); transition: transform .8s var(--spring); }
+.wordmark:hover { --a: -14deg; }
+
+/* Drawings */
+.steam { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; animation: steam 3s ease-in-out infinite; }
+@keyframes steam { 0%, 100% { opacity: .25; transform: translateY(3px); } 50% { opacity: 1; transform: translateY(-4px); } }
+.room { display: block; background: var(--color-wall); }
+.room .sky { transition: fill .8s; }
+.room .sun { transition: transform 1s cubic-bezier(.4, 0, .2, 1); }
+.room [data-on] { opacity: 0; transform: translateY(-14px); transition: opacity .35s, transform .5s var(--spring); }
+.room [data-on="true"] { opacity: 1; transform: none; }
+
+/* Opening screen, once per visit. See Preloader.tsx. */
+#pre { display: none; }
+.pl #pre { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; background: var(--color-marigold); pointer-events: none; animation: pre-out .55s 1.45s cubic-bezier(.7, 0, .2, 1) forwards; }
+#pre svg { width: 170px; --mt: #fff; }
+#pre .h { stroke-dasharray: 130; animation: pre-draw .6s .1s ease-out backwards; }
+#pre .t { animation: pre-level .95s .35s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+#pre b { margin-top: 14px; font: 700 46px/1 var(--font-heading); letter-spacing: -.025em; color: var(--color-plum); animation: pre-in .4s .75s backwards; }
+@keyframes pre-draw { from { stroke-dashoffset: 130; } }
+@keyframes pre-level { from { transform: translateY(-34px) rotate(-26deg); opacity: 0; } }
+@keyframes pre-in { from { opacity: 0; } }
+@keyframes pre-out { to { transform: translateY(-100%); visibility: hidden; } }
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pl #pre { display: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

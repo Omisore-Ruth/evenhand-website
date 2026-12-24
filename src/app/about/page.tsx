@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta("About us and our team", `Who runs ${
 const questions = [
   { q: "Are you licensed in Maryland?", a: site.licenses?.join(", ") ?? needs("license type and number") },
   { q: "Are caregivers your employees?", a: needs("employees or contractors, and are they insured?", "Yes. They’re on our payroll, and they’re insured while they work.") },
-  { q: "Who do I call at night?", a: needs("after-hours contact", "The same number. An on-call coordinator picks up.") },
+  { q: "Who do I call at night?", a: needs("after-hours contact", "The same number. Our office hours are 8 to 6 on weekdays. At any other time, current clients reach an on-call nurse.") },
   { q: "Who checks on the caregiver’s work?", a: needs("who supervises, and how often", "A nurse visits every 60 days, and any time you ask.") },
 ];
 
@@ -27,8 +27,8 @@ export default function About() {
       <section className="wrap grid gap-x-20 gap-y-8 py-section lg:grid-cols-2">
         <h2 className="max-w-[14ch]">Why the agency started</h2>
         <div className="read prose-stack">
-          <p><Copy>{needs("who started the agency, when and why, in two or three sentences", "The agency’s own story goes here: who started it, when, and what made them want to.")}</Copy></p>
-          <p><Copy>{needs("two or three specific facts that make the agency different", "Next come two or three facts a family can check, such as who answers the phone at night.")}</Copy></p>
+          <p><Copy>{needs("who started the agency, when and why, in two or three sentences", "Renee Walker was a hospital discharge nurse. She kept seeing people go home to a house nobody had planned for, and come back a week later. In 2014 she started Evenhand to fix that part.")}</Copy></p>
+          <p><Copy>{needs("two or three specific facts that make the agency different", "You meet your caregiver before the first visit. The price is in writing before anything starts. And when you call, a person picks up.")}</Copy></p>
         </div>
       </section>
       <section className="bg-mist py-section">

@@ -24,8 +24,8 @@ export function Choices({ legend, options, field, error, multiple = false }: { l
       <legend className="mb-2 text-lg leading-snug font-bold">{legend}</legend>
       <div className="flex flex-wrap gap-2.5">
         {Object.entries(options).map(([value, label]) => (
-          <label key={value} className="flex min-h-13 cursor-pointer items-center gap-3 rounded-lg border-2 border-ink/60 px-4 transition-colors duration-200 hover:border-plum has-checked:border-plum has-checked:bg-mist">
-            <input type={multiple ? "checkbox" : "radio"} value={value} className="size-5 accent-plum" {...field} />
+          <label key={value} className="flex min-h-13 cursor-pointer items-center gap-3 rounded-full border-2 border-ink/60 px-4 transition-colors duration-200 hover:border-plum has-checked:border-plum has-checked:bg-plum has-checked:text-white">
+            <input type={multiple ? "checkbox" : "radio"} value={value} className="size-5 accent-marigold" {...field} />
             {label}
           </label>
         ))}

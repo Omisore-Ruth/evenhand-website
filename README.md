@@ -35,6 +35,8 @@ npm run lint && npm run typecheck && npm run build
 | Jobs, pay, benefits, hiring steps | `src/data/jobs.ts` |
 | Payment information | `src/data/payers.ts` |
 | Homepage questions, steps to start care | `src/data/faqs.ts`, `src/data/steps.ts` |
+| Logo files | `public/brand` |
+| Homepage look, drawings | `src/app/home.css`, `src/components/art` |
 | Photos, with source, licence and alt text | `src/data/images.ts` and `public/images` |
 | Colours, type and spacing | `src/app/globals.css` |
 
@@ -53,7 +55,7 @@ details search engines need to list it. Ask the client to have an employment law
 ## Before launch
 
 1. Clear every item in `npm run needs-info`.
-2. Replace the photo placeholders.
+2. Add real photos. Until then, pages show the site’s own drawings.
 3. Have a professional review the privacy and accessibility pages.
 4. Recheck local addresses and payment rules against their official sources.
 5. Connect both forms, then update the privacy page.
@@ -61,7 +63,7 @@ details search engines need to list it. Ask the client to have an employment law
 
 ## Built with
 
-Next.js, TypeScript, Tailwind CSS, shadcn/ui, Motion, React Hook Form, Zod and Lucide. No analytics or trackers.
+Next.js, TypeScript, Tailwind CSS, shadcn/ui, React Hook Form, Zod and Lucide. No analytics or trackers.
 
 ## Copyright
 

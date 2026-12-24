@@ -15,7 +15,7 @@ export function FormResult({ ref, delivered, title, notSent, phone, children }: 
             {!demo && phone ? ` Please call ${phone} instead.` : ""}
           </p>
           {demo && (
-            <div className="mt-6 border-l-4 border-marigold pl-5">
+            <div className="mt-6 rounded-lg bg-white p-5">
               <p>On a working site, you would see this:</p>
               <p className="mt-2"><strong>{title}.</strong> {children}</p>
             </div>

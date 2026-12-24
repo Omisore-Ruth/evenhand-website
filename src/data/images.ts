@@ -3,7 +3,7 @@
  *   1. Save it in /public/images.
  *   2. Set `file` to its name, and fill in `source` and `licence`.
  *   3. Rewrite `alt` to describe the photo you actually chose.
- * Until then the page shows a labelled placeholder with the `brief`.
+ * Until then the page shows a drawing. The `brief` describes the photo to look for.
  */
 export type SiteImage = {
   file: string | null;

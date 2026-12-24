@@ -2,10 +2,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { breadcrumbSchema, type Crumb } from "@/lib/seo";
 import { JsonLd } from "./JsonLd";
+import { Mark } from "./Mark";
 
 export function PageIntro({ title, crumbs, children }: { title: string; crumbs: Crumb[]; children?: ReactNode }) {
   return (
-    <div className="wrap pt-6 pb-12 md:pb-16">
+    <div className="overflow-clip bg-marigold"><div className="wrap relative pt-4 pb-14 md:pb-20">
+      <Mark tilt={-10} className="pointer-events-none absolute right-8 bottom-0 hidden w-72 translate-y-1/4 [--mt:#fff] lg:block" />
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-x-2">
@@ -23,6 +25,6 @@ export function PageIntro({ title, crumbs, children }: { title: string; crumbs: 
       </nav>
       <h1 className="mt-6 max-w-[17ch] md:mt-10">{title}</h1>
       {children && <div className="read mt-7 text-xl">{children}</div>}
-    </div>
+    </div></div>
   );
 }

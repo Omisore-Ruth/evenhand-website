@@ -14,7 +14,7 @@ export default function Areas() {
       <PageIntro title={`Where we work in ${site.region}`} crumbs={[{ name: "Areas we serve", href: "/areas" }]}>
         <p>Being nearby matters. It means a caregiver can get to you in the snow, and a nurse can come back the same week.</p>
       </PageIntro>
-      <ul className="wrap pb-section">
+      <ul className="wrap pt-8 pb-section">
         {locations.map((l) => (
           <li key={l.slug} className="grid gap-x-12 gap-y-3 border-t border-line py-9 md:grid-cols-[1.2fr_1.5fr]">
             <div>
