@@ -58,7 +58,7 @@ export function AreaMap({ places, focus, phone }: { places: Place[]; focus?: str
       const on = p.slug === picked;
       l.pins[p.slug].getElement()?.querySelector(".pin")?.classList.toggle("on", on);
       l.pins[p.slug].setZIndexOffset(on ? 500 : 0);
-      l.rings[p.slug].setStyle({ fillOpacity: on ? 0.5 : 0.28, weight: on ? 4 : 3 });
+      l.rings[p.slug].setStyle({ fillOpacity: on ? 0.22 : 0.28, weight: on ? 4 : 3 });
     }
     const place = places.find((p) => p.slug === picked);
     if (!place) return;
