@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Drive } from "@/components/three/HouseWorld";
-import { use3D } from "@/components/three/use3D";
+import { giveUp3D, use3D } from "@/components/three/use3D";
 import { Button } from "@/components/ui/button";
 import { Hero } from "./Hero";
 import { MorningVisit, moments } from "./MorningVisit";
@@ -19,6 +19,17 @@ function House3D({ region }: { region: string }) {
   const [stop, setStop] = useState(0);
   const [active, setActive] = useState(true);
   const [ready, setReady] = useState(false);
+  const [load, setLoad] = useState(false);
+
+  // Words and buttons first. The 3D starts loading once the browser has a quiet moment.
+  useEffect(() => {
+    if ("requestIdleCallback" in window) {
+      const id = requestIdleCallback(() => setLoad(true), { timeout: 900 });
+      return () => cancelIdleCallback(id);
+    }
+    const id = setTimeout(() => setLoad(true), 200);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     const el = section.current;
@@ -64,7 +75,7 @@ function House3D({ region }: { region: string }) {
         onPointerCancel={() => { drag.current = null; }}
         onPointerLeave={() => { drag.current = null; }}
       >
-        <div className="cv" data-ready={ready}><HouseWorld drive={drive} active={active} onReady={() => setReady(true)} /></div>
+        <div className="cv" data-ready={ready}>{load && <HouseWorld drive={drive} active={active} onReady={() => setReady(true)} onSlow={giveUp3D} />}</div>
 
         <div className="open" data-on={stop === 0} inert={stop !== 0}>
           <h1>When home gets hard to balance, lean on us</h1>

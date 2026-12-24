@@ -23,7 +23,7 @@ export default function HowCareStarts() {
         {careSteps.map((s, i) => (
           <li key={s.title} className={["bg-mist", "bg-white", "bg-mint", "bg-rose"][i % 4]}>
             <div className="wrap grid items-center gap-x-16 gap-y-8 py-14 md:py-20 lg:grid-cols-2">
-              <Scene id={stepScenes[i]} className={`mx-auto h-auto max-h-[23rem] w-auto max-w-full ${i % 2 ? "lg:order-2" : ""}`} />
+              <Scene id={stepScenes[i]} height={23} className={`mx-auto ${i % 2 ? "lg:order-2" : ""}`} />
               <div>
                 <p className="font-heading text-xl font-bold text-brick">Step {i + 1} of {careSteps.length}</p>
                 <h2 className="mt-1">{s.title}</h2>

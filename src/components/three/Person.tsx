@@ -3,6 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
+import { Baked } from "./Baked";
 import { C, ink, paint, type V3 } from "./kit";
 
 /**
@@ -34,10 +35,10 @@ function bend(g: THREE.BufferGeometry) {
   g.computeVertexNormals();
   return g;
 }
-const headGeo = bend(new THREE.SphereGeometry(1, 56, 44));
+const headGeo = bend(new THREE.SphereGeometry(1, 40, 30));
 /** A thin mask over the front of the head that carries the painted face. */
 const faceGeo = (() => {
-  const g = bend(new THREE.SphereGeometry(1.008, 56, 44, Math.PI * 0.08, Math.PI * 0.84, Math.PI * 0.16, Math.PI * 0.76));
+  const g = bend(new THREE.SphereGeometry(1.012, 40, 30, Math.PI * 0.08, Math.PI * 0.84, Math.PI * 0.16, Math.PI * 0.76));
   const p = g.attributes.position, uv = g.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 1) / 2, (p.getY(i) + 1) / 2);
   return g;
@@ -46,7 +47,7 @@ const faceGeo = (() => {
 /** A tapered, slightly flat strand. Used for hair, arms and legs. */
 function strand(points: V3[], radii: number[], flat = 1) {
   const curve = new THREE.CatmullRomCurve3(points.map((q) => new THREE.Vector3(...q)));
-  const n = 18, m = 12, frames = curve.computeFrenetFrames(n, false);
+  const n = 14, m = 10, frames = curve.computeFrenetFrames(n, false);
   const pos: number[] = [], idx: number[] = [], v = new THREE.Vector3();
   for (let i = 0; i <= n; i++) {
     const t = i / n, c = curve.getPoint(t), f = t * (radii.length - 1), j = Math.min(radii.length - 2, Math.floor(f));
@@ -75,8 +76,8 @@ function strand(points: V3[], radii: number[], flat = 1) {
   return g;
 }
 const turnShape = (pts: [number, number][]) => new THREE.LatheGeometry(new THREE.SplineCurve(pts.map((p) => new THREE.Vector2(...p))).getPoints(26), 36);
-const ballGeo = new THREE.SphereGeometry(1, 28, 20);
-const capGeo = new THREE.SphereGeometry(1, 64, 48);
+const ballGeo = new THREE.SphereGeometry(1, 18, 12);
+const capGeo = new THREE.SphereGeometry(1, 40, 28);
 
 function Part({ geo, color, at, turn, size, line = true }: { geo: THREE.BufferGeometry; color: string; at?: V3; turn?: V3; size?: number | V3; line?: boolean }) {
   return (
@@ -233,8 +234,9 @@ function Head({ kind, mood, seed }: { kind: Kind; mood: RefObject<Mood>; seed: n
   return (
     <group ref={head} position={[0, 0.9, 0]}>
       <group position={[0, R * 0.9, 0.01]} scale={R}>
-        <Part geo={headGeo} color={L.skin} />
         <mesh ref={mask} geometry={faceGeo} renderOrder={2} />
+        <Baked>
+        <Part geo={headGeo} color={L.skin} />
         {[-1, 1].map((s) => <Part key={s} geo={ballGeo} color={L.skin} at={[s * 0.98, -0.14, -0.02]} size={[0.13, 0.2, 0.15]} />)}
         <Part geo={capGeo} color={L.hair} at={kind === "daniel" ? [0, 0.22, -0.2] : [0, 0.27, -0.24]} size={kind === "daniel" ? [1.03, 0.92, 0.97] : [1.06, 0.99, 1.02]} />
         {hairLines[kind]?.fringe.map((g, i) => <Part key={i} geo={g} color={L.hair} />)}
@@ -262,6 +264,7 @@ function Head({ kind, mood, seed }: { kind: Kind; mood: RefObject<Mood>; seed: n
             <mesh material={paint(C.brick)} rotation={[0, 0, Math.PI / 2]} position={[0, 0.03, 0.05]}><cylinderGeometry args={[0.024, 0.024, 0.2, 8]} /></mesh>
           </group>
         )}
+        </Baked>
       </group>
     </group>
   );
@@ -303,6 +306,7 @@ export function Person({ kind, seated = false, mood, arm }: { kind: Kind; seated
   const foot = seated ? 0.31 : 0.03;
   return (
     <group ref={chest} position={[0, seated ? -0.02 : 0, 0]}>
+      <Baked>
       {legs[pose].map((g, i) => <Part key={i} geo={g} color={L.legs ?? (carer ? "#5a3a63" : C.lilac)} />)}
       {[-1, 1].map((s) => <group key={s}><Part geo={shoe} color={kind === "mom" ? C.brick : kind === "renee" ? C.deep : C.white} at={[s * 0.082, 0.035, foot]} size={[0.062, 0.062, 0.1]} />{kind !== "mom" && kind !== "renee" && <mesh material={paint(C.gold)} position={[s * 0.082, 0.02, foot]} scale={[0.066, 0.03, 0.106]} geometry={ballGeo} />}</group>)}
       <Part geo={kind === "mom" ? dress : tunic} color={top} />
@@ -333,10 +337,10 @@ export function Person({ kind, seated = false, mood, arm }: { kind: Kind; seated
         </>
       )}
       <Part geo={arms[0]} color={sleeve} /><HandShape at={hand[0]} color={L.skin} />
-      {arm ? (
+      {!arm && <><Part geo={arms[1]} color={sleeve} /><HandShape at={hand[1]} color={L.skin} /></>}
+      </Baked>
+      {arm && (
         <group ref={arm} position={[0.12, 0.79, 0]}><Part geo={waving} color={sleeve} /><HandShape at={[0.29, 0.255, 0.095]} turn={[0, 0, -0.15]} color={L.skin} open /></group>
-      ) : (
-        <><Part geo={arms[1]} color={sleeve} /><HandShape at={hand[1]} color={L.skin} /></>
       )}
       <Head kind={kind} mood={mood} seed={seed} />
     </group>

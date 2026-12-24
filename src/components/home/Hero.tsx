@@ -54,7 +54,7 @@ function useBalance() {
     const s = spring.current;
     // Waits for the opening screen to leave, if this visit shows one.
     const opening = document.documentElement.classList.contains("pl") && performance.now() < 2500;
-    tip(opening ? -13 : -9, opening ? 2100 : 400);
+    tip(opening ? -13 : -9, opening ? 1500 : 400);
     return () => cancelAnimationFrame(s.frame);
   }, []);
 

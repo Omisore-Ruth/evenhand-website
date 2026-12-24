@@ -29,7 +29,7 @@ export default function Services() {
             <ul className="mt-10 grid gap-6 md:grid-cols-3">
               {g.slugs.map((slug) => services.find((s) => s.slug === slug)!).map((s, k) => (
                 <li key={s.slug} className={`group relative flex flex-col rounded-[30px] p-6 focus-within:outline-3 focus-within:outline-plum ${["bg-marigold", "bg-mint", "bg-rose"][(k + i) % 3]}`}>
-                  <Scene id={s.image} sizes="(min-width: 768px) 28vw, 80vw" className="mx-auto h-52 w-auto max-w-full origin-bottom object-contain transition-transform duration-500 ease-(--spring) group-hover:scale-105 group-hover:-rotate-2" />
+                  <Scene id={s.image} sizes="(min-width: 768px) 28vw, 80vw" height={13} className="mx-auto origin-bottom transition-transform duration-500 ease-(--spring) group-hover:scale-105 group-hover:-rotate-2" />
                   <h3 className="mt-5"><Link href={`/services/${s.slug}`} className="underline-offset-4 outline-none group-hover:underline after:absolute after:inset-0">{s.name}</Link></h3>
                   <p className="mt-2">{s.summary}</p>
                 </li>

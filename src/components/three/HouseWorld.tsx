@@ -1,8 +1,9 @@
 "use client";
 
 import { Canvas, useFrame, type RootState } from "@react-three/fiber";
-import { useRef, type RefObject } from "react";
+import { useRef, type RefObject, useState } from "react";
 import * as THREE from "three";
+import { Baked } from "./Baked";
 import { House } from "./House";
 import { Hand, type V3 } from "./kit";
 import { Person, type Mood } from "./Person";
@@ -64,10 +65,10 @@ function Mover({ kind, live }: { kind: "carer" | "mom"; live: RefObject<{ stop: 
   );
 }
 
-function World({ drive, onReady }: { drive: RefObject<Drive>; onReady: () => void }) {
+function World({ drive, onReady, onHeavy, onSlow }: { drive: RefObject<Drive>; onReady: () => void; onHeavy: () => void; onSlow: () => void }) {
   const table = useRef<THREE.Group>(null), hand = useRef<THREE.Group>(null), sun = useRef<THREE.DirectionalLight>(null);
   const live = useRef({ stop: 0 });
-  const s = useRef({ p: -1, tilt: -0.2, speed: 0, spin: 0, nudge: 0, frames: 0 });
+  const s = useRef({ p: -1, tilt: -0.2, speed: 0, spin: 0, nudge: 0, frames: 0, time: 0, count: 0, slow: 0, lastStop: 0, moving: 0 });
 
   useFrame((state: RootState, delta) => {
     const d = drive.current, m = s.current, dt = Math.min(delta, 0.05), { camera, scene, size } = state;
@@ -108,23 +109,45 @@ function World({ drive, onReady }: { drive: RefObject<Drive>; onReady: () => voi
       hand.current.rotation.y = turn;
     }
     if (++m.frames === 3) onReady();
+
+    // Shadows are the costliest part, so they're only redrawn while something is really moving.
+    if (live.current.stop !== m.lastStop) { m.lastStop = live.current.stop; m.moving = 40; }
+    if (Math.abs(d.progress - m.p) > 0.001 || Math.abs(m.speed) > 0.01) m.moving = Math.max(m.moving, 4);
+    state.gl.shadowMap.autoUpdate = false;
+    if (m.moving > 0 || m.frames < 10 || m.frames % 8 === 0) state.gl.shadowMap.needsUpdate = true;
+    m.moving--;
+
+    // Checks the pace every second and a half. Two slow checks in a row means the device really is struggling,
+    // not just busy loading. 30 frames a second is fine: that's what phones do in low power mode.
+    if (m.frames > 8) { m.time += Math.min(delta, 0.5); m.count++; }
+    if (m.time > 1.5) {
+      const pace = m.count / m.time;
+      m.slow = pace < 26 ? m.slow + 1 : 0;
+      if (m.slow === 2) {
+        m.slow = 0;
+        if (pace < 9 && m.p < 0.3) onSlow();
+        else onHeavy();
+      }
+      m.time = m.count = 0;
+    }
   });
 
   return (
     <>
       <hemisphereLight args={["#ffffff", "#f6e0d8", 1.95]} />
       <directionalLight position={[1, 2, 12]} intensity={0.5} />
-      <directionalLight ref={sun} intensity={1.75} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0006} shadow-normalBias={0.03} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-6} shadow-camera-far={32} />
+      <directionalLight ref={sun} intensity={1.75} castShadow shadow-mapSize={[1536, 1536]} shadow-bias={-0.0006} shadow-normalBias={0.03} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-6} shadow-camera-far={32} />
       <group ref={hand}><Hand from={-4.3} bend={2.1} tip={5} y={-1.35} rise={2.7} r={0.5} /></group>
-      <group ref={table}><House /><Mover kind="carer" live={live} /><Mover kind="mom" live={live} /></group>
+      <group ref={table}><Baked><House /></Baked><Mover kind="carer" live={live} /><Mover kind="mom" live={live} /></group>
     </>
   );
 }
 
-export default function HouseWorld({ drive, active, onReady }: { drive: RefObject<Drive>; active: boolean; onReady: () => void }) {
+export default function HouseWorld({ drive, active, onReady, onSlow }: { drive: RefObject<Drive>; active: boolean; onReady: () => void; onSlow: () => void }) {
+  const [sharpest, setSharpest] = useState(1.75);
   return (
-    <Canvas flat shadows dpr={[1, 1.75]} frameloop={active ? "always" : "never"} camera={{ fov: 27, near: 0.5, far: 90 }} gl={{ antialias: true, powerPreference: "high-performance" }} aria-hidden="true">
-      <World drive={drive} onReady={onReady} />
+    <Canvas flat shadows="percentage" dpr={[1, sharpest]} frameloop={active ? "always" : "never"} camera={{ fov: 27, near: 0.5, far: 90 }} gl={{ antialias: true, powerPreference: "high-performance" }} onCreated={({ gl }) => gl.domElement.addEventListener("webglcontextlost", () => { if (gl.domElement.isConnected) onSlow(); })} aria-hidden="true">
+      <World drive={drive} onReady={onReady} onHeavy={() => setSharpest((n) => Math.max(1, n * 0.75))} onSlow={onSlow} />
     </Canvas>
   );
 }

@@ -29,7 +29,7 @@ export function PageIntro({ title, crumbs, scene, children }: { title: string; c
           <h1 className="mt-6 max-w-[17ch] md:mt-10">{title}</h1>
           {children && <div className="read mt-7 text-xl">{children}</div>}
         </div>
-        {scene && <Scene id={scene} priority className="rise mx-auto h-auto max-h-[19rem] w-auto max-w-full self-end pb-8 lg:max-h-[30rem] lg:pb-10" />}
+        {scene && <div className="self-end pb-8 max-lg:mx-auto max-lg:w-full max-lg:max-w-[23rem] lg:pb-10"><Scene id={scene} height={27} priority className="rise mx-auto" /></div>}
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ import { Wordmark } from "./Wordmark";
 export function SiteHeader() {
   return (
     <>
-      <div className="on-plum bg-plum-deep text-white">
+      <aside aria-label="Site notice" className="on-plum bg-plum-deep text-white">
         <div className="wrap flex items-center justify-center gap-8 lg:justify-between">
           <p className="py-1.5 text-center text-[0.9375rem]">
             {site.draft && (site.demo ? "Sample agency: all details are made up" : "Draft site. Highlighted notes mark facts still to come.")}
@@ -18,7 +18,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </div>
-      </div>
+      </aside>
       <header className="sticky top-0 z-40 bg-marigold">
         <div className="wrap flex items-center justify-between gap-6 py-2 lg:py-3.5">
           <Wordmark />

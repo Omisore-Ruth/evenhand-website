@@ -25,7 +25,7 @@ ink.onBeforeCompile = (shader) => {
 // Shapes and colours are shared, so a hundred boxes stay cheap to draw.
 const boxes = new Map<string, THREE.BufferGeometry>();
 const paints = new Map<string, THREE.Material>();
-const ball = new THREE.SphereGeometry(1, 24, 18);
+const ball = new THREE.SphereGeometry(1, 20, 14);
 const tube = new THREE.CylinderGeometry(1, 1, 1, 24);
 
 export function paint(color: string, glow = 0) {
@@ -35,7 +35,7 @@ export function paint(color: string, glow = 0) {
 }
 function boxShape(size: V3, r: number) {
   const key = [...size, r].join();
-  if (!boxes.has(key)) boxes.set(key, new RoundedBoxGeometry(...size, 3, Math.min(r, ...size.map((s) => s / 2.01))));
+  if (!boxes.has(key)) boxes.set(key, new RoundedBoxGeometry(...size, Math.max(...size) > 0.3 ? 2 : 1, Math.min(r, ...size.map((s) => s / 2.01))));
   return boxes.get(key)!;
 }
 
@@ -65,7 +65,7 @@ export function Hand({ from, bend, tip, y, rise, r }: { from: number; bend: numb
   path.add(new THREE.CubicBezierCurve3(new THREE.Vector3(bend, y, 0), new THREE.Vector3(bend + (tip - bend) * 0.62, y, 0), new THREE.Vector3(tip, y + rise * 0.38, 0), new THREE.Vector3(tip, y + rise, 0)));
   return (
     <group>
-      <mesh castShadow receiveShadow material={paint(C.plum)}><tubeGeometry args={[path, 90, r, 24]} /></mesh>
+      <mesh castShadow receiveShadow material={paint(C.plum)}><tubeGeometry args={[path, 60, r, 18]} /></mesh>
       <Ball at={[from, y, 0]} size={r} color={C.plum} />
       <Ball at={[tip, y + rise, 0]} size={r} color={C.plum} />
     </group>

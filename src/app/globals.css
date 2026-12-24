@@ -93,11 +93,11 @@
 
 /* Opening screen, once per visit. See Preloader.tsx. */
 #pre { display: none; }
-.pl #pre { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; background: var(--color-marigold); pointer-events: none; animation: pre-out .55s 1.45s cubic-bezier(.7, 0, .2, 1) forwards; }
+.pl #pre { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; background: var(--color-marigold); pointer-events: none; animation: pre-out .5s 1s cubic-bezier(.7, 0, .2, 1) forwards; }
 #pre svg { width: 170px; --mt: #fff; }
-#pre .h { stroke-dasharray: 130; animation: pre-draw .6s .1s ease-out backwards; }
-#pre .t { animation: pre-level .95s .35s cubic-bezier(.3, 1.6, .5, 1) backwards; }
-#pre b { margin-top: 14px; font: 700 46px/1 var(--font-heading); letter-spacing: -.025em; color: var(--color-plum); animation: pre-in .4s .75s backwards; }
+#pre .h { stroke-dasharray: 130; animation: pre-draw .45s ease-out backwards; }
+#pre .t { animation: pre-level .75s .2s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+#pre b { margin-top: 14px; font: 700 46px/1 var(--font-heading); letter-spacing: -.025em; color: var(--color-plum); animation: pre-in .3s .45s backwards; }
 @keyframes pre-draw { from { stroke-dashoffset: 130; } }
 @keyframes pre-level { from { transform: translateY(-34px) rotate(-26deg); opacity: 0; } }
 @keyframes pre-in { from { opacity: 0; } }

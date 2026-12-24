@@ -105,7 +105,7 @@ function Scale({ load, labels }: { load: RefObject<Load>; labels: RefObject<HTML
 
 export default function CareScale({ load, labels, active }: { load: RefObject<Load>; labels: RefObject<HTMLDivElement | null>; active: boolean }) {
   return (
-    <Canvas flat shadows dpr={[1, 1.75]} frameloop={active ? "always" : "never"} camera={{ fov: 30, near: 0.5, far: 80 }} gl={{ antialias: true, alpha: true }} aria-hidden="true">
+    <Canvas flat shadows="percentage" dpr={[1, 1.75]} frameloop={active ? "always" : "never"} camera={{ fov: 30, near: 0.5, far: 80 }} gl={{ antialias: true, alpha: true }} aria-hidden="true">
       <Scale load={load} labels={labels} />
     </Canvas>
   );

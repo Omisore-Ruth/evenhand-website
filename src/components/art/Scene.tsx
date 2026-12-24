@@ -19,7 +19,8 @@ export const scenes = {
 } as const;
 export type SceneId = keyof typeof scenes;
 
-export function Scene({ id, alt = "", className, priority = false, sizes = "(min-width: 1024px) 46vw, 92vw" }: { id: SceneId; alt?: string; className?: string; priority?: boolean; sizes?: string }) {
-  const [width, height] = scenes[id];
-  return <Image src={`/art/${id}.webp`} alt={alt} width={width} height={height} sizes={sizes} preload={priority} className={className} />;
+/** `height` is the tallest it may get, in rem. The space is reserved up front, so nothing jumps when it loads. */
+export function Scene({ id, height, alt = "", className, priority = false, sizes = "(min-width: 1024px) 46vw, 92vw" }: { id: SceneId; height: number; alt?: string; className?: string; priority?: boolean; sizes?: string }) {
+  const [w, h] = scenes[id];
+  return <Image src={`/art/${id}.webp`} alt={alt} width={w} height={h} sizes={sizes} preload={priority} fetchPriority={priority ? "high" : undefined} style={{ width: `min(100%, ${((height * w) / h).toFixed(2)}rem)`, height: "auto", aspectRatio: `${w} / ${h}` }} className={className} />;
 }
