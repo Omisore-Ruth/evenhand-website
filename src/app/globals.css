@@ -1,26 +1,59 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens. Change the brand here and it changes everywhere. */
+@theme {
+  --color-plum: #43243f;
+  --color-plum-deep: #2f172c;
+  --color-marigold: #f2b33d;
+  --color-marigold-deep: #e39f1f;
+  --color-mist: #eef3f1;
+  --color-ink: #2a2229;
+  --color-line: #cbd3d0;
+  --color-error: #a11932;
+  --color-photo: #ddd3db;
+
+  --font-sans: var(--font-body), Verdana, sans-serif;
+  --font-heading: var(--font-display), "Trebuchet MS", sans-serif;
+
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.5;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.25;
+  --text-h2: clamp(2rem, 1.5rem + 2.2vw, 3.125rem);
+  --text-h2--line-height: 1.08;
+  --text-h1: clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);
+  --text-h1--line-height: 1.02;
+
+  --container-page: 76rem;
+  --container-read: 35rem;
+  --spacing-section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html { scroll-padding: 1.5rem 0 7rem; }
+  body { @apply bg-white font-sans text-base text-ink antialiased; }
+  h1, h2, h3 { @apply font-heading text-plum; text-wrap: balance; }
+  h1, h2 { font-weight: 750; letter-spacing: -0.03em; }
+  h1 { @apply text-h1; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; font-weight: 700; letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--color-plum); outline-offset: 3px; border-radius: 4px; }
+  .on-plum :focus-visible { outline-color: var(--color-marigold); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .read { @apply max-w-read; }
+  .prose-stack > * + * { margin-top: 1.1rem; }
+  .text-link { @apply font-bold text-plum underline decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-marigold-deep; }
+  .plain-list { @apply list-disc space-y-2 pl-6 marker:text-plum; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

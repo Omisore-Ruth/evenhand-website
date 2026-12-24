@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Evenhand Home Care website
 
-## Getting Started
+A website for a home healthcare agency: 26 pages, built for stressed families on their phones first.
 
-First, run the development server:
+**Evenhand is a sample agency.** Demo mode shows made-up details, with a notice on every page.
+
+To start a copy for a real client, set `NEXT_PUBLIC_SITE_DEMO=false`. Every missing fact then shows as
+`[NEEDS CLIENT INFO: …]`. The area pages and some of the wording also need rewriting for each client. List the facts with:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run needs-info
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Before every launch or big change:
 
-## Learn More
+```bash
+npm run lint && npm run typecheck && npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Where to change things
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| To change | Edit |
+| --- | --- |
+| Name, phone, hours, address, licenses | `src/config/site.ts` |
+| Services | `src/data/services.ts` |
+| Areas | `src/data/locations.ts` |
+| Team | `src/data/team.ts` |
+| Jobs, pay, benefits, hiring steps | `src/data/jobs.ts` |
+| Payment information | `src/data/payers.ts` |
+| Homepage questions, steps to start care | `src/data/faqs.ts`, `src/data/steps.ts` |
+| Photos, with source, licence and alt text | `src/data/images.ts` and `public/images` |
+| Colours, type and spacing | `src/app/globals.css` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## The consultation form
 
-## Deploy on Vercel
+It checks answers but **does not send or save them**, and it tells visitors so. Connect a provider in
+`src/server/consultation.ts`, at the block marked `CONNECT THE FORM HERE`. The agency needs a signed agreement with a
+provider suited to HIPAA first.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Job applications
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application works the same way, and it isn’t connected either. Connect the agency’s hiring system in
+`src/server/application.ts`. For a real opening, fill in the job’s `posting` in `src/data/jobs.ts` and its page adds the
+details search engines need to list it. Ask the client to have an employment lawyer check the questions and job ads.
+
+## Before launch
+
+1. Clear every item in `npm run needs-info`.
+2. Replace the photo placeholders.
+3. Have a professional review the privacy and accessibility pages.
+4. Recheck local addresses and payment rules against their official sources.
+5. Connect both forms, then update the privacy page.
+6. Set `NEXT_PUBLIC_SITE_URL`, and set `NEXT_PUBLIC_SITE_DEMO` and `NEXT_PUBLIC_SITE_DRAFT` to `false`.
+
+## Built with
+
+Next.js, TypeScript, Tailwind CSS, shadcn/ui, Motion, React Hook Form, Zod and Lucide. No analytics or trackers.
+
+## Copyright
+
+© 2026 Ruth. All rights reserved. The code is public so you can read it, but please ask before reusing it.
