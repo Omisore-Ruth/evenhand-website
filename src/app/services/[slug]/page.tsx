@@ -26,7 +26,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   return (
     <>
       <JsonLd data={serviceSchema({ name: service.name, summary: service.summary, path })} />
-      <PageIntro title={service.headline} crumbs={[{ name: "Services", href: "/services" }, { name: service.name, href: path }]}>
+      <PageIntro title={service.headline} crumbs={[{ name: "Services", href: "/services" }, { name: service.name, href: path }]} scene={service.image}>
         <p>{service.summary}</p>
         <div className="mt-7 flex flex-wrap gap-3"><RequestButton /><CallButton /></div>
       </PageIntro>

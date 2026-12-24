@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta("Paying for care", "What Medicare, Me
 export default function PayingForCare() {
   return (
     <>
-      <PageIntro title="What pays for care at home, and what doesn’t" crumbs={[{ name: "Paying for care", href: "/paying-for-care" }]}>
+      <PageIntro title="What pays for care at home, and what doesn’t" crumbs={[{ name: "Paying for care", href: "/paying-for-care" }]} scene="pay">
         <p>Many families expect Medicare to pay for daily help, and find out late that it doesn’t. Here are the basics, so you can plan.</p>
       </PageIntro>
       <nav aria-label="On this page" className="wrap py-6">

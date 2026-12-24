@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Scene } from "@/components/art/Scene";
 import { Copy } from "@/components/Copy";
 import { NextStep } from "@/components/NextStep";
 import { PageIntro } from "@/components/PageIntro";
@@ -9,20 +10,26 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta("How care starts", "What happens from the first call to the first visit: the call, the home assessment, the care plan, and meeting your caregiver.", "/how-care-starts");
 
+const stepScenes = ["call", "nursing", "plan", "careers"] as const;
+
 export default function HowCareStarts() {
   return (
     <>
-      <PageIntro title="From the first call to the first visit" crumbs={[{ name: "How care starts", href: "/how-care-starts" }]}>
+      <PageIntro title="From the first call to the first visit" crumbs={[{ name: "How care starts", href: "/how-care-starts" }]} scene="services">
         <p>Here’s what happens, who you’ll meet, and what to have ready at each step.</p>
         <p className="mt-4"><Copy>{needs("confirm these four steps, who does the assessment, and the usual time from first call to first visit", "It usually takes about a week from the first call to the first visit.")}</Copy></p>
       </PageIntro>
-      <ol>
+      <ol className="overflow-clip">
         {careSteps.map((s, i) => (
-          <li key={s.title} className={i % 2 === 0 ? "bg-mist" : ""}>
-            <div className="wrap grid gap-x-12 gap-y-4 py-12 md:grid-cols-[6rem_1.6fr_1fr] md:py-16">
-              <span aria-hidden="true" className="font-heading text-7xl leading-[0.8] font-extrabold text-plum">{i + 1}</span>
-              <div><h2 className="text-[2rem]">{s.title}</h2><p className="read mt-4">{s.detail}</p></div>
-              <div><h3 className="text-xl">Have ready</h3><p className="mt-2">{s.have}</p></div>
+          <li key={s.title} className={["bg-mist", "bg-white", "bg-mint", "bg-rose"][i % 4]}>
+            <div className="wrap grid items-center gap-x-16 gap-y-8 py-14 md:py-20 lg:grid-cols-2">
+              <Scene id={stepScenes[i]} className={`mx-auto h-auto max-h-[23rem] w-auto max-w-full ${i % 2 ? "lg:order-2" : ""}`} />
+              <div>
+                <p className="font-heading text-xl font-bold text-brick">Step {i + 1} of {careSteps.length}</p>
+                <h2 className="mt-1">{s.title}</h2>
+                <p className="read mt-5 text-lg">{s.detail}</p>
+                <div className="mt-6 rounded-[22px] border-3 border-dashed border-plum/50 p-5"><h3 className="text-xl">Have ready</h3><p className="mt-1.5">{s.have}</p></div>
+              </div>
             </div>
           </li>
         ))}

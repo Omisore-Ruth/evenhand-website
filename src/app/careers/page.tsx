@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta("Caregiver and nurse jobs", `Caregive
 export default function Careers() {
   return (
     <>
-      <PageIntro title="Work with one person at a time" crumbs={[{ name: "Careers", href: "/careers" }]}>
+      <PageIntro title="Work with one person at a time" crumbs={[{ name: "Careers", href: "/careers" }]} scene="careers">
         <p>In a hospital you may have a hallway of patients. Here you have one, and you get to know how they like their eggs.</p>
         <div className="mt-7 flex flex-wrap gap-3"><ApplyButton /><CallButton /></div>
         <p className="mt-4 text-lg">Seven quick questions. No resume needed.</p>

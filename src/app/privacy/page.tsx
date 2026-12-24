@@ -20,6 +20,7 @@ export default function Privacy() {
       <p><Copy>{needs("form and hiring providers, how long requests and applications are kept, and who can see them")}</Copy></p>
       <h2>Tracking</h2>
       <p>We don’t use ad trackers, visitor analytics or tools that record what you do on the page. The company that hosts the site may keep basic technical logs, such as IP addresses, to run it safely.</p>
+      <p>Our map comes from OpenStreetMap. When you scroll to it, your browser asks their servers for the map pictures, so they can see your IP address. The ZIP code you type into the map stays on your device.</p>
       <h2>Questions, or to have your details removed</h2>
       <p><Copy>{needs("privacy contact name, phone and email")}</Copy></p>
     </LegalPage>

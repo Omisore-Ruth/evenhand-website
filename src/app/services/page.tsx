@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Scene } from "@/components/art/Scene";
 import { Copy } from "@/components/Copy";
 import { NextStep } from "@/components/NextStep";
 import { PageIntro } from "@/components/PageIntro";
@@ -17,19 +18,20 @@ const groups = [
 export default function Services() {
   return (
     <>
-      <PageIntro title="Six ways we can help at home" crumbs={[{ name: "Services", href: "/services" }]}>
+      <PageIntro title="Six ways we can help at home" crumbs={[{ name: "Services", href: "/services" }]} scene="services">
         <p>There are two kinds of care, and many families use both. The difference matters mostly for who pays.</p>
         <p className="mt-4 empty:hidden"><Copy>{needs("confirm which of these services the agency offers", "")}</Copy></p>
       </PageIntro>
       {groups.map((g, i) => (
-        <section key={g.title} className={i === 0 ? "bg-mist" : ""}>
-          <div className="wrap grid gap-8 py-section lg:grid-cols-[1fr_1.7fr] lg:gap-20">
-            <div><h2>{g.title}</h2><p className="read mt-5">{g.text}</p></div>
-            <ul className="space-y-10">
-              {g.slugs.map((slug) => services.find((s) => s.slug === slug)!).map((s) => (
-                <li key={s.slug}>
-                  <h3><Link href={`/services/${s.slug}`} className="inline-flex min-h-11 items-center underline decoration-marigold-deep decoration-2 underline-offset-[6px] hover:decoration-4">{s.name}</Link></h3>
-                  <p className="read mt-1">{s.summary}</p>
+        <section key={g.title} className={`py-section ${i === 0 ? "bg-mist" : ""}`}>
+          <div className="wrap">
+            <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-3"><h2>{g.title}</h2><p className="max-w-[30rem]">{g.text}</p></div>
+            <ul className="mt-10 grid gap-6 md:grid-cols-3">
+              {g.slugs.map((slug) => services.find((s) => s.slug === slug)!).map((s, k) => (
+                <li key={s.slug} className={`group relative flex flex-col rounded-[30px] p-6 focus-within:outline-3 focus-within:outline-plum ${["bg-marigold", "bg-mint", "bg-rose"][(k + i) % 3]}`}>
+                  <Scene id={s.image} sizes="(min-width: 768px) 28vw, 80vw" className="mx-auto h-52 w-auto max-w-full origin-bottom object-contain transition-transform duration-500 ease-(--spring) group-hover:scale-105 group-hover:-rotate-2" />
+                  <h3 className="mt-5"><Link href={`/services/${s.slug}`} className="underline-offset-4 outline-none group-hover:underline after:absolute after:inset-0">{s.name}</Link></h3>
+                  <p className="mt-2">{s.summary}</p>
                 </li>
               ))}
             </ul>

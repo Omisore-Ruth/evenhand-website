@@ -1,4 +1,5 @@
 import { needs } from "@/lib/needs";
+import type { SceneId } from "@/components/art/Scene";
 import type { ImageId } from "./images";
 
 export type Faq = { q: string; a: string };
@@ -11,7 +12,7 @@ export type Service = {
   headline: string;
   summary: string;
   metaDescription: string;
-  image: ImageId;
+  image: ImageId & SceneId;
   what: string[];
   helps: string[];
   visit: { title: string; text: string }[];

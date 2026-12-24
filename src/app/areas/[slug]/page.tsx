@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { CallButton, RequestButton } from "@/components/Actions";
 import { Copy } from "@/components/Copy";
 import { JsonLd } from "@/components/JsonLd";
+import { AreaMap } from "@/components/map/AreaMap";
 import { NextStep } from "@/components/NextStep";
 import { PageIntro } from "@/components/PageIntro";
-import { getLocation, locations } from "@/data/locations";
+import { site } from "@/config/site";
+import { getLocation, locations, places } from "@/data/locations";
 import { services } from "@/data/services";
 import { pageMeta, serviceSchema } from "@/lib/seo";
 
@@ -26,7 +28,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
   return (
     <>
       <JsonLd data={serviceSchema({ name: `Home care in ${place.name}`, summary: place.metaDescription, path, area: `${place.name}, Maryland` })} />
-      <PageIntro title={`Home care in ${place.name}`} crumbs={[{ name: "Areas we serve", href: "/areas" }, { name: place.name, href: path }]}>
+      <PageIntro title={`Home care in ${place.name}`} crumbs={[{ name: "Areas we serve", href: "/areas" }, { name: place.name, href: path }]} scene="town">
         <div className="prose-stack">{place.intro.map((p) => <p key={p}>{p}</p>)}</div>
         <div className="mt-7 flex flex-wrap gap-3"><RequestButton /><CallButton /></div>
         <p className="mt-6 empty:hidden"><Copy>{place.confirm}</Copy></p>
@@ -51,7 +53,13 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
           <p className="read mt-3">{place.seniorCenter.note}</p>
         </section>
       </div>
-      <section className="border-t border-line">
+      <section className="bg-mist py-section">
+        <div className="wrap">
+          <h2 className="mb-8">Around {place.name}</h2>
+          <AreaMap places={places} focus={place.slug} phone={site.phone} />
+        </div>
+      </section>
+      <section>
         <div className="wrap py-section">
           <h2 className="text-[2rem]">What we can help with</h2>
           <ul className="mt-5 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">

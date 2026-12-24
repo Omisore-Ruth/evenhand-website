@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta("Refer a patient", `For discharge pla
 export default function Professionals() {
   return (
     <>
-      <PageIntro title="Refer a patient" crumbs={[{ name: "For healthcare professionals", href: "/professionals" }]}>
+      <PageIntro title="Refer a patient" crumbs={[{ name: "For healthcare professionals", href: "/professionals" }]} scene="refer">
         <p>For discharge planners, physicians and social workers. Call first, then send the paperwork.</p>
         <div className="mt-7"><CallButton variant="default" /></div>
       </PageIntro>

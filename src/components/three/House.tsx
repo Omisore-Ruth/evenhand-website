@@ -5,7 +5,7 @@ import { Ball, Box, C, Cone, paint, Pill, Rod, type V3 } from "./kit";
 
 const gable = new THREE.Shape([new THREE.Vector2(-3.05, 0), new THREE.Vector2(3.05, 0), new THREE.Vector2(0, 1.42)]);
 
-function Window({ at, w = 0.9, h = 0.85 }: { at: V3; w?: number; h?: number }) {
+export function Window({ at, w = 0.9, h = 0.85 }: { at: V3; w?: number; h?: number }) {
   return (
     <group position={at}>
       <Box size={[w, h, 0.05]} color={C.glass} glow={0.35} />
@@ -15,7 +15,7 @@ function Window({ at, w = 0.9, h = 0.85 }: { at: V3; w?: number; h?: number }) {
     </group>
   );
 }
-function Curtains({ at, w = 0.9, color = C.brick }: { at: V3; w?: number; color?: string }) {
+export function Curtains({ at, w = 0.9, color = C.brick }: { at: V3; w?: number; color?: string }) {
   return (
     <group position={at}>
       <Rod turn={[0, 0, Math.PI / 2]} r={0.025} h={w + 0.7} color={C.plum} />
@@ -23,19 +23,19 @@ function Curtains({ at, w = 0.9, color = C.brick }: { at: V3; w?: number; color?
     </group>
   );
 }
-function Lamp({ at, h = 0.9 }: { at: V3; h?: number }) {
+export function Lamp({ at, h = 0.9 }: { at: V3; h?: number }) {
   return <group position={at}><Rod at={[0, 0.02, 0]} r={0.13} h={0.04} color={C.plum} /><Rod at={[0, h / 2, 0]} r={0.02} h={h} color={C.plum} /><Cone at={[0, h, 0]} top={0.12} bottom={0.22} h={0.26} color={C.gold} glow={0.35} /></group>;
 }
-function Plant({ at, s = 1 }: { at: V3; s?: number }) {
+export function Plant({ at, s = 1 }: { at: V3; s?: number }) {
   return <group position={at} scale={s}><Cone at={[0, 0.12, 0]} top={0.13} bottom={0.09} h={0.24} color={C.brick} />{([[0, 0.45, 0], [-0.12, 0.36, 0.04], [0.12, 0.38, -0.03]] as V3[]).map((p, i) => <Ball key={i} at={p} size={[0.1, 0.2, 0.1]} turn={[0, 0, p[0] * -3]} color={C.leaf} />)}</group>;
 }
-function Table({ at, r = 0.5, h = 0.5, color = C.white }: { at: V3; r?: number; h?: number; color?: string }) {
+export function Table({ at, r = 0.5, h = 0.5, color = C.white }: { at: V3; r?: number; h?: number; color?: string }) {
   return <group position={at}><Rod at={[0, h, 0]} r={r} h={0.06} color={color} /><Rod at={[0, h / 2, 0]} r={0.05} h={h} color={color} /><Rod at={[0, 0.02, 0]} r={r * 0.5} h={0.04} color={color} /></group>;
 }
 export function Mug({ at, color = C.brick, s = 1 }: { at: V3; color?: string; s?: number }) {
   return <group position={at} scale={s}><Cone at={[0, 0.07, 0]} top={0.07} bottom={0.06} h={0.14} color={color} /><mesh castShadow position={[0.08, 0.07, 0]} material={paint(color)}><torusGeometry args={[0.04, 0.014, 8, 16]} /></mesh></group>;
 }
-function Armchair({ at, turn }: { at: V3; turn?: V3 }) {
+export function Armchair({ at, turn }: { at: V3; turn?: V3 }) {
   return (
     <group position={at} rotation={turn}>
       <Box at={[0, 0.2, 0]} size={[0.8, 0.24, 0.72]} r={0.09} color={C.soft} /><Box at={[0, 0.54, -0.28]} size={[0.76, 0.76, 0.2]} r={0.1} color={C.plum} />
@@ -44,7 +44,7 @@ function Armchair({ at, turn }: { at: V3; turn?: V3 }) {
     </group>
   );
 }
-function Stool({ at }: { at: V3 }) {
+export function Stool({ at }: { at: V3 }) {
   return <group position={at}><Rod at={[0, 0.27, 0]} r={0.19} h={0.07} color={C.gold} />{[-1, 1].map((x) => [-1, 1].map((z) => <Rod key={`${x}${z}`} at={[x * 0.11, 0.13, z * 0.11]} r={0.02} h={0.26} color={C.wood} />))}</group>;
 }
 

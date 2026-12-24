@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta("Request a consultation", "Ask for a 
 export default function Contact() {
   return (
     <>
-      <PageIntro title="Request a consultation" crumbs={[{ name: "Request a consultation", href: "/contact" }]}>
+      <PageIntro title="Request a consultation" crumbs={[{ name: "Request a consultation", href: "/contact" }]} scene="call">
         <p>Answer six short questions and we’ll call you back. If you’d rather talk now, call us.</p>
       </PageIntro>
       <div className="wrap grid gap-x-20 gap-y-14 pt-14 pb-section lg:grid-cols-[1.4fr_1fr]">

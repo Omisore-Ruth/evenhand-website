@@ -24,7 +24,7 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
   return (
     <>
       {schema && <JsonLd data={schema} />}
-      <PageIntro title={job.title} crumbs={[{ name: "Careers", href: "/careers" }, { name: job.title, href: `/careers/${job.slug}` }]}>
+      <PageIntro title={job.title} crumbs={[{ name: "Careers", href: "/careers" }, { name: job.title, href: `/careers/${job.slug}` }]} scene={job.slug === "registered-nurse" ? "nursing" : job.slug === "physical-therapist" ? "therapy" : "careers"}>
         <p>{job.summary}</p>
         <dl className="mt-7 space-y-4 border-l-4 border-marigold pl-6">
           <div><dt className="text-lg">Pay</dt><dd className="font-heading text-[1.75rem] leading-tight font-bold text-plum"><Copy>{job.pay}</Copy></dd></div>

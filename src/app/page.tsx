@@ -9,10 +9,11 @@ import { Journey } from "@/components/home/Journey";
 import { LevelSteps } from "@/components/home/LevelSteps";
 import { WhoName, WhoProvider } from "@/components/home/who";
 import { WhoPays } from "@/components/home/WhoPays";
+import { AreaMap } from "@/components/map/AreaMap";
 import { JsonLd } from "@/components/JsonLd";
 import { callHref, hoursText, phoneText, site } from "@/config/site";
 import { homeFaqs } from "@/data/faqs";
-import { locations } from "@/data/locations";
+import { locations, places } from "@/data/locations";
 import { payers } from "@/data/payers";
 import { careSteps } from "@/data/steps";
 import { needs } from "@/lib/needs";
@@ -69,6 +70,13 @@ export default function Home() {
             <div className="vh"><h2>Who carries the cost?</h2><p>Pull a card from the wallet and watch the scale.</p></div>
             <WhoPays payers={payers.map(({ id, name, yes, no, carries }) => ({ id, name: id === "insurance" ? "Insurance" : name, yes, no, carries }))} />
             <p className="pn">Rules change, and plans differ. We check yours with you before care starts. <Link className="text-link" href="/paying-for-care">More about paying for care</Link></p>
+          </div>
+        </section>
+
+        <section className="bg-mint">
+          <div className="w">
+            <div className="vh mb-9"><h2>Are you on our route?</h2><p>Check your ZIP code, or explore the map.</p></div>
+            <AreaMap places={places} phone={site.phone} />
           </div>
         </section>
 

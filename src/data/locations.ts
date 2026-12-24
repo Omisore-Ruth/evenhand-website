@@ -4,6 +4,9 @@ export type Location = {
   slug: string;
   name: string;
   zips: string[];
+  /** Middle of the town and a rough reach in meters, for the map. Not an exact boundary. */
+  center: [number, number];
+  radius: number;
   metaDescription: string;
   intro: string[];
   homes: string;
@@ -18,6 +21,7 @@ export const locations: Location[] = [
     slug: "towson",
     name: "Towson",
     zips: ["21204", "21286"],
+    center: [39.4015, -76.6019], radius: 4000,
     metaDescription: "Home care in Towson, MD: nursing, therapy and daily help near GBMC and St. Joseph, for homes in 21204 and 21286.",
     intro: [
       "Towson has two general hospitals, so a parent’s ride home may be a short one. Getting the house ready is the longer job.",
@@ -35,6 +39,7 @@ export const locations: Location[] = [
     slug: "catonsville",
     name: "Catonsville",
     zips: ["21228"],
+    center: [39.2721, -76.7319], radius: 3900,
     metaDescription: "Home care in Catonsville, MD 21228: nursing, therapy and daily help at home on the southwest side of Baltimore County.",
     intro: [
       "Catonsville has no general hospital of its own. St. Agnes is close by, just over the city line, and others are a drive around the Beltway.",
@@ -51,6 +56,7 @@ export const locations: Location[] = [
     slug: "cockeysville-timonium",
     name: "Cockeysville and Timonium",
     zips: ["21030", "21093"],
+    center: [39.4605, -76.6341], radius: 5000,
     metaDescription: "Home care in Cockeysville and Timonium, MD: nursing, therapy and daily help along the York Road corridor, 21030 and 21093.",
     intro: [
       "Life here runs along York Road and I-83. For someone who has stopped driving, that can mean the shops are close and still out of reach.",
@@ -68,6 +74,7 @@ export const locations: Location[] = [
     slug: "dundalk",
     name: "Dundalk",
     zips: ["21222"],
+    center: [39.2607, -76.5005], radius: 3900,
     metaDescription: "Home care in Dundalk, MD 21222: nursing, therapy and daily help for older adults and family caregivers in southeast Baltimore County.",
     intro: [
       "If you live a few doors down from a parent in Dundalk, you may already be the cook, the driver and the night shift.",
@@ -81,6 +88,9 @@ export const locations: Location[] = [
     confirm: needs("confirm Dundalk is served, and which ZIP codes", ""),
   },
 ];
+
+/** What the map needs, without the page copy. */
+export const places = locations.map(({ slug, name, zips, center, radius }) => ({ slug, name, zips, center, radius }));
 
 export function getLocation(slug: string) {
   return locations.find((l) => l.slug === slug);

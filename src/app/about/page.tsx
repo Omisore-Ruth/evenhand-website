@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { StoryStrip } from "@/components/about/StoryStrip";
+import { TeamCards } from "@/components/about/TeamCards";
 import { Copy } from "@/components/Copy";
 import { NextStep } from "@/components/NextStep";
 import { PageIntro } from "@/components/PageIntro";
 import { Photo } from "@/components/Photo";
 import { site } from "@/config/site";
 import { team } from "@/data/team";
-import { needs } from "@/lib/needs";
+import { demo, needs } from "@/lib/needs";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta("About us and our team", `Who runs ${site.name}, who you’ll speak to when you call, and what to ask any home care agency before you choose.`, "/about");
@@ -20,39 +23,40 @@ const questions = [
 export default function About() {
   return (
     <>
-      <PageIntro title="The people behind the phone number" crumbs={[{ name: "About", href: "/about" }]}>
+      <PageIntro title="The people behind the phone number" crumbs={[{ name: "About", href: "/about" }]} scene={demo ? "team" : "services"}>
         <p>We’re a home care agency for {site.region}. You should know who we are before you let us in.</p>
       </PageIntro>
-      <Photo id="about" priority sizes="100vw" className="aspect-[4/3] md:aspect-[5/2]" />
-      <section className="wrap grid gap-x-20 gap-y-8 py-section lg:grid-cols-2">
-        <h2 className="max-w-[14ch]">Why the agency started</h2>
-        <div className="read prose-stack">
-          <p><Copy>{needs("who started the agency, when and why, in two or three sentences", "Renee Walker was a hospital discharge nurse. She kept seeing people go home to a house nobody had planned for, and come back a week later. In 2014 she started Evenhand to fix that part.")}</Copy></p>
-          <p><Copy>{needs("two or three specific facts that make the agency different", "You meet your caregiver before the first visit. The price is in writing before anything starts. And when you call, a person picks up.")}</Copy></p>
-        </div>
-      </section>
-      <section className="bg-mist py-section">
+      <section className="overflow-clip bg-mist py-section">
         <div className="wrap">
-          <h2>Who you’ll deal with</h2>
-          <ul className="mt-8 border-t border-line">
-            {team.map((t) => (
-              <li key={t.role} className="grid gap-x-12 gap-y-2 border-b border-line py-7 md:grid-cols-[1fr_1.3fr_1.3fr]">
-                <h3>{t.role}</h3>
-                <p>{t.does}</p>
-                <div className="space-y-1"><p className="font-bold"><Copy>{t.name}</Copy></p><p><Copy>{t.bio}</Copy></p></div>
-              </li>
-            ))}
-          </ul>
+          <h2>Why the agency started</h2>
+          {demo && <div className="mt-10"><StoryStrip /></div>}
+          <div className={demo ? "mt-10 max-w-[44rem]" : "read prose-stack mt-6"}>
+            {!demo && <p><Copy>{needs("who started the agency, when and why, in two or three sentences")}</Copy></p>}
+            <p className="text-xl"><Copy>{needs("two or three specific facts that make the agency different", "You meet your caregiver before the first visit. The price is in writing before anything starts. And when you call, a person picks up.")}</Copy></p>
+          </div>
         </div>
       </section>
-      <section className="wrap grid gap-x-20 gap-y-8 py-section lg:grid-cols-[1fr_1.4fr]">
-        <div>
-          <h2>Four things to ask any agency</h2>
-          <p className="read mt-5">Including this one. Here are our answers.</p>
+      <Photo id="about" sizes="100vw" className="aspect-[4/3] md:aspect-[5/2]" />
+      <section className="wrap py-section">
+        <h2 className="mb-20 md:mb-24">Who you’ll deal with</h2>
+        <TeamCards team={team} />
+      </section>
+      <section className="bg-mint py-section">
+        <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.5fr]">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <h2>Four things to ask any agency</h2>
+            <p className="read mt-5">Including this one. Here’s how we’d answer.</p>
+            {demo && <Image src="/art/marisol-hi.webp" alt="" width={640} height={680} sizes="22rem" className="mt-6 hidden h-auto w-72 lg:block" />}
+          </div>
+          <dl className="space-y-8">
+            {questions.map((x) => (
+              <div key={x.q} className="flex flex-col gap-3">
+                <dt className="ask max-w-[88%] self-start rounded-[26px] rounded-bl-md bg-white px-6 py-4 text-xl leading-snug font-bold text-plum">{x.q}</dt>
+                <dd className="max-w-[88%] self-end rounded-[26px] rounded-br-md bg-plum px-6 py-4 text-lg text-white"><Copy>{x.a}</Copy></dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <dl className="space-y-7">
-          {questions.map((x) => <div key={x.q}><dt className="text-xl font-bold text-plum">{x.q}</dt><dd className="mt-1"><Copy>{x.a}</Copy></dd></div>)}
-        </dl>
       </section>
       <NextStep />
     </>

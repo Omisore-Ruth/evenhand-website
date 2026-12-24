@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta("Apply for a job", `Apply for a careg
 export default function Apply() {
   return (
     <>
-      <PageIntro title="Apply for a job" crumbs={[{ name: "Careers", href: "/careers" }, { name: "Apply", href: "/careers/apply" }]}>
+      <PageIntro title="Apply for a job" crumbs={[{ name: "Careers", href: "/careers" }, { name: "Apply", href: "/careers/apply" }]} scene="call">
         <p>Seven quick questions. You don’t need a resume or an account.</p>
       </PageIntro>
       <div className="wrap grid gap-x-20 gap-y-14 pt-14 pb-section lg:grid-cols-[1.6fr_1fr]">

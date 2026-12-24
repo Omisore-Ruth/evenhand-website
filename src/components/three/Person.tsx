@@ -6,13 +6,17 @@ import * as THREE from "three";
 import { C, ink, paint, type V3 } from "./kit";
 
 /**
- * The caregiver and Mom, drawn like cartoon characters: big heads, painted faces, cel shading and an ink line.
+ * The caregiver, Mom and the sample team, drawn like cartoon characters: big heads, painted faces, cel shading and an ink line.
  * The faces are painted on a canvas here, so there are no picture or model files.
  */
-export type Mood = "smile" | "happy";
-type Kind = "caregiver" | "mom";
+export type Mood = "smile" | "happy" | "worried";
+export type Kind = "caregiver" | "mom" | "renee" | "daniel" | "marisol";
 
-const look = {
+type Look = { skin: string; shade: string; blush: string; iris: string[]; brow: string; hair: string; shine: string; lip: string; top?: string; legs?: string };
+const look: Record<Kind, Look> = {
+  renee: { skin: "#84503a", shade: "#633827", blush: "#cf5f4c", iris: ["#2a1410", "#6b3a1f", "#c98a4a"], brow: "#3a2f42", hair: "#6d6378", shine: "#c9c0d2", lip: "#a3302f", top: "#c4472f", legs: "#43243f" },
+  daniel: { skin: "#6e4431", shade: "#4d2c20", blush: "#b35443", iris: ["#1f100c", "#5a321c", "#b0763e"], brow: "#150b12", hair: "#2a1c2b", shine: "#5c4660", lip: "#d98a7c", top: "#2f6680", legs: "#264f63" },
+  marisol: { skin: "#d39b76", shade: "#a8714f", blush: "#ea8268", iris: ["#2c1a14", "#7a4a2a", "#d9a05e"], brow: "#3a1c14", hair: "#5a2c20", shine: "#b06a48", lip: "#b8433f", top: "#3f7565", legs: "#6d4468" },
   caregiver: { skin: "#9c5f42", shade: "#7a4530", blush: "#d9674f", iris: ["#3a1a12", "#8a4a22", "#e09a4a"], brow: "#1d0f1c", hair: "#43264f", shine: "#a06fb0", lip: "#a63a36" },
   mom: { skin: "#b57a58", shade: "#925a3e", blush: "#e07d62", iris: ["#16352c", "#2f7a62", "#8fd6b4"], brow: "#cfc4d2", hair: "#e3d9e8", shine: "#ffffff", lip: "#b34a45" },
 };
@@ -98,7 +102,7 @@ function paintFace(kind: Kind, mood: Mood, shut: boolean) {
     for (const d of [-0.05, 0.01, 0.07]) { c.beginPath(); c.moveTo(X(s * 0.55 + d), Y(-0.33)); c.lineTo(X(s * 0.55 + d - 0.03), Y(-0.4)); c.stroke(); }
   }
   for (const s of [-1, 1]) {
-    const ex = X(s * 0.36), ey = Y(-0.08), w = 0.185 * U, h = (kind === "mom" ? 0.215 : 0.255) * U;
+    const ex = X(s * 0.36), ey = Y(-0.08), w = 0.185 * U, h = (kind === "mom" ? 0.215 : kind === "daniel" ? 0.225 : 0.255) * U;
     if (shut || mood === "happy" && kind === "mom") {
       c.strokeStyle = "#24101f"; c.lineWidth = 15;
       c.beginPath(); c.moveTo(ex - w, ey + (shut ? 4 : 26)); c.quadraticCurveTo(ex, ey + (shut ? 40 : -52), ex + w, ey + (shut ? 4 : 26)); c.stroke();
@@ -121,14 +125,22 @@ function paintFace(kind: Kind, mood: Mood, shut: boolean) {
       c.strokeStyle = "#24101f"; c.fillStyle = "#24101f"; c.lineWidth = 17;
       c.beginPath(); c.moveTo(ex - w, ey + h * 0.05); c.bezierCurveTo(ex - w * 0.95, ey - h * 1.2, ex + w * 0.95, ey - h * 1.2, ex + w, ey + h * 0.05); c.stroke();
       c.lineWidth = 11;
-      for (const k of kind === "caregiver" ? [0, 1] : [0]) { c.beginPath(); c.moveTo(ex + s * w * (0.98 - k * 0.12), ey - h * (0.1 + k * 0.33)); c.lineTo(ex + s * w * (1.28 - k * 0.1), ey - h * (0.3 + k * 0.4)); c.stroke(); }
+      for (const k of kind === "daniel" ? [] : kind === "mom" ? [0] : [0, 1]) { c.beginPath(); c.moveTo(ex + s * w * (0.98 - k * 0.12), ey - h * (0.1 + k * 0.33)); c.lineTo(ex + s * w * (1.28 - k * 0.1), ey - h * (0.3 + k * 0.4)); c.stroke(); }
       c.lineWidth = 5; c.beginPath(); c.arc(ex, ey + h * 0.4, w * 0.62, 0.6, Math.PI - 0.6); c.stroke();
       c.lineWidth = 6; c.strokeStyle = L.shade; c.beginPath(); c.moveTo(ex - w * 0.8, ey - h * 1.06); c.quadraticCurveTo(ex, ey - h * 1.42, ex + w * 0.8, ey - h * 1.06); c.stroke();
     }
     // Brows
-    c.strokeStyle = L.brow; c.lineWidth = kind === "mom" ? 14 : 17;
-    c.beginPath(); c.moveTo(X(s * 0.2), Y(0.27)); c.quadraticCurveTo(X(s * 0.38), Y(0.4), X(s * 0.57), Y(0.27)); c.stroke();
+    c.strokeStyle = L.brow; c.lineWidth = kind === "mom" ? 14 : kind === "daniel" ? 27 : 17;
+    const w1 = mood === "worried" ? 0.4 : 0.27, w2 = mood === "worried" ? 0.2 : 0.27;
+    c.beginPath(); c.moveTo(X(s * 0.2), Y(w1)); c.quadraticCurveTo(X(s * 0.38), Y(0.38), X(s * 0.57), Y(w2)); c.stroke();
     if (kind === "mom") { c.strokeStyle = L.shade; c.lineWidth = 6; c.beginPath(); c.moveTo(X(s * 0.27), Y(-0.43)); c.quadraticCurveTo(X(s * 0.36), Y(-0.5), X(s * 0.34), Y(-0.6)); c.stroke(); }
+  }
+  // Beard
+  if (kind === "daniel") {
+    c.fillStyle = L.hair;
+    c.beginPath(); c.moveTo(X(-0.86), Y(-0.1)); c.bezierCurveTo(X(-0.74), Y(-0.5), X(-0.42), Y(-0.42), X(-0.24), Y(-0.44)); c.quadraticCurveTo(X(0), Y(-0.4), X(0.24), Y(-0.44));
+    c.bezierCurveTo(X(0.42), Y(-0.42), X(0.74), Y(-0.5), X(0.86), Y(-0.1)); c.lineTo(X(1), Y(-1)); c.lineTo(X(-1), Y(-1)); c.closePath(); c.fill();
+    c.fillStyle = L.skin; c.beginPath(); c.ellipse(X(0), Y(-0.585), 0.2 * U, 0.095 * U, 0, 0, 7); c.fill();
   }
   // Nose and mouth
   c.strokeStyle = L.shade; c.lineWidth = 9;
@@ -139,6 +151,9 @@ function paintFace(kind: Kind, mood: Mood, shut: boolean) {
     c.fillStyle = "#fff"; c.fillRect(X(-0.2), Y(-0.47), 0.4 * U, 0.075 * U);
     c.fillStyle = "#ee7f78"; c.beginPath(); c.ellipse(X(0), Y(-0.71), 0.11 * U, 0.08 * U, 0, 0, 7); c.fill();
     c.restore(); c.strokeStyle = "#3d1420"; c.lineWidth = 8; c.stroke();
+  } else if (mood === "worried") {
+    c.strokeStyle = L.lip; c.lineWidth = 12;
+    c.beginPath(); c.moveTo(X(-0.11), Y(-0.62)); c.quadraticCurveTo(X(0), Y(-0.53), X(0.11), Y(-0.62)); c.stroke();
   } else {
     c.strokeStyle = L.lip; c.lineWidth = 12;
     c.beginPath(); c.moveTo(X(-0.15), Y(-0.52)); c.quadraticCurveTo(X(0), Y(-0.65), X(0.15), Y(-0.52)); c.stroke();
@@ -156,7 +171,18 @@ function face(kind: Kind, mood: Mood, shut: boolean) {
 }
 
 const R = 0.275;
-const hairLines = {
+const hairLines: Partial<Record<Kind, { shine: THREE.BufferGeometry[]; fringe: THREE.BufferGeometry[] }>> = {
+  marisol: {
+    shine: [strand([[-0.42, 0.9, 0.86], [-0.62, 0.7, 0.9], [-0.76, 0.46, 0.82]], [0.004, 0.038, 0.004], 0.5), strand([[0.42, 0.9, 0.82], [0.62, 0.7, 0.86], [0.76, 0.46, 0.8]], [0.004, 0.038, 0.004], 0.5)],
+    fringe: [
+      ...[-1, 1].map((s) => strand([[0, 1.04, 0.38], [s * 0.42, 0.86, 0.76], [s * 0.78, 0.36, 0.7], [s * 0.92, -0.1, 0.42]], [0.1, 0.27, 0.23, 0.05], 0.5)),
+      ...[-1, 1].flatMap((s) => [
+        strand([[s * 0.84, 0.3, 0.1], [s * 1.02, -0.3, 0.16], [s * 0.92, -0.95, 0.3], [s * 1.02, -1.6, 0.36], [s * 0.8, -2.05, 0.5]], [0.2, 0.26, 0.25, 0.2, 0.02], 0.75),
+        strand([[s * 0.6, 0.3, -0.5], [s * 0.86, -0.4, -0.5], [s * 0.8, -1.2, -0.36], [s * 0.88, -1.9, -0.3]], [0.3, 0.42, 0.36, 0.05], 0.8),
+      ]),
+      strand([[0, 0.3, -0.9], [0, -0.5, -0.95], [0, -1.4, -0.7], [0, -2, -0.6]], [0.4, 0.62, 0.55, 0.08], 0.6),
+    ],
+  },
   caregiver: {
     // The glossy band that cartoon hair has
     shine: [
@@ -189,6 +215,11 @@ const hairLines = {
   },
 };
 const lensGeo = new THREE.TorusGeometry(0.265, 0.026, 10, 36);
+// Close curls all over, with a silver streak at the front
+const afro: [number, number, number, number, boolean][] = Array.from({ length: 46 }, (_, i) => {
+  const y = 1 - (i / 45) * 1.35, r = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.39996;
+  return [Math.cos(a) * r * 1.04, y * 1.02 + 0.2, Math.sin(a) * r * 0.98 - 0.2, 0.27 + (i % 3) * 0.03, false] as [number, number, number, number, boolean];
+}).filter(([, y, z]) => !(z > 0.42 && y < 0.62)).map((c, i) => [c[0], c[1], c[2], c[3], c[2] > 0.25 && c[0] > 0.05 && c[0] < 0.75 && i > 0] as [number, number, number, number, boolean]);
 const curls: [number, number, number, number][] = [[0, 0, 0, 0.42], [0.3, 0.08, 0.1, 0.24], [-0.3, 0.1, 0.1, 0.24], [0.16, 0.32, 0.06, 0.24], [-0.17, 0.32, 0.04, 0.23], [0, 0.12, 0.32, 0.25], [0.26, -0.14, 0.2, 0.2], [-0.27, -0.13, 0.2, 0.2], [0, 0.2, -0.3, 0.26]];
 
 function Head({ kind, mood, seed }: { kind: Kind; mood: RefObject<Mood>; seed: number }) {
@@ -205,14 +236,25 @@ function Head({ kind, mood, seed }: { kind: Kind; mood: RefObject<Mood>; seed: n
         <Part geo={headGeo} color={L.skin} />
         <mesh ref={mask} geometry={faceGeo} renderOrder={2} />
         {[-1, 1].map((s) => <Part key={s} geo={ballGeo} color={L.skin} at={[s * 0.98, -0.14, -0.02]} size={[0.13, 0.2, 0.15]} />)}
-        <Part geo={capGeo} color={L.hair} at={[0, 0.27, -0.24]} size={[1.06, 0.99, 1.02]} />
-        {hairLines[kind].fringe.map((g, i) => <Part key={i} geo={g} color={L.hair} />)}
-        {hairLines[kind].shine.map((g, i) => <mesh key={i} geometry={g} material={paint(L.shine)} />)}
+        <Part geo={capGeo} color={L.hair} at={kind === "daniel" ? [0, 0.22, -0.2] : [0, 0.27, -0.24]} size={kind === "daniel" ? [1.03, 0.92, 0.97] : [1.06, 0.99, 1.02]} />
+        {hairLines[kind]?.fringe.map((g, i) => <Part key={i} geo={g} color={L.hair} />)}
+        {hairLines[kind]?.shine.map((g, i) => <mesh key={i} geometry={g} material={paint(L.shine)} />)}
         {kind === "caregiver" ? (
           <>
             <group position={[0, 1.22, -0.3]} scale={1.12}>{curls.map(([x, y, z, r], i) => <Part key={i} geo={ballGeo} color={L.hair} at={[x, y, z]} size={r} />)}<mesh geometry={ballGeo} material={paint(L.shine)} position={[-0.16, 0.38, 0.22]} scale={[0.08, 0.05, 0.05]} /></group>
             <mesh material={paint(C.gold)} position={[0, 0.98, -0.24]} rotation={[1.35, 0, 0]}><torusGeometry args={[0.36, 0.085, 10, 28]} /></mesh>
             {[-1, 1].map((s) => <mesh key={s} geometry={ballGeo} material={paint(C.gold)} position={[s * 1.02, -0.36, 0.02]} scale={0.07} />)}
+          </>
+        ) : kind === "renee" ? (
+          <>
+            {afro.map(([x, y, z, r, silver], i) => <Part key={i} geo={ballGeo} color={silver ? L.shine : L.hair} at={[x, y, z]} size={r} />)}
+            {[-1, 1].map((s) => <mesh key={s} material={paint(C.gold)} position={[s * 1.03, -0.46, 0.02]}><torusGeometry args={[0.13, 0.03, 10, 24]} /></mesh>)}
+          </>
+        ) : kind === "daniel" ? null : kind === "marisol" ? (
+          <>
+            <mesh material={paint(C.plum)} position={[0, 0.06, -0.02]}><torusGeometry args={[1.17, 0.06, 10, 40, Math.PI]} /></mesh>
+            {[-1, 1].map((s) => <Part key={s} geo={ballGeo} color={C.gold} at={[s * 1.14, -0.06, 0.02]} size={[0.14, 0.26, 0.24]} />)}
+            <Part geo={mic} color={C.plum} line={false} /><Part geo={ballGeo} color={C.gold} at={[-0.36, -0.68, 0.94]} size={0.09} />
           </>
         ) : (
           <group position={[0, -0.09, 0.95]}>
@@ -224,6 +266,8 @@ function Head({ kind, mood, seed }: { kind: Kind; mood: RefObject<Mood>; seed: n
     </group>
   );
 }
+
+const mic = strand([[-1.14, -0.2, 0.08], [-1.02, -0.6, 0.5], [-0.7, -0.76, 0.84], [-0.38, -0.69, 0.94]], [0.035, 0.035, 0.03]);
 
 const legs = {
   stand: [-1, 1].map((s) => strand([[s * 0.075, 0.46, 0], [s * 0.08, 0.25, 0.012], [s * 0.08, 0.06, 0]], [0.085, 0.07, 0.055])),
@@ -249,9 +293,9 @@ function HandShape({ at, turn, color, open = false }: { at: V3; turn?: V3; color
 /** `arm` is the waving arm. The scene swings it. */
 export function Person({ kind, seated = false, mood, arm }: { kind: Kind; seated?: boolean; mood: RefObject<Mood>; arm?: RefObject<THREE.Group | null> }) {
   const chest = useRef<THREE.Group>(null);
-  const seed = kind === "mom" ? 1.7 : 0;
+  const seed = { caregiver: 0, mom: 1.7, renee: 0.9, daniel: 2.3, marisol: 3.1 }[kind];
   const carer = kind === "caregiver", L = look[kind];
-  const top = carer ? C.plumLit : C.leaf, sleeve = top;
+  const top = L.top ?? (carer ? C.plumLit : C.leaf), sleeve = top;
   useFrame(({ clock }) => { if (chest.current) chest.current.scale.y = 1 + Math.sin(clock.elapsedTime * 2 + seed) * 0.008; });
   const pose = useMemo(() => (seated ? "sit" : "stand"), [seated]);
   const arms = seated ? forearm : rest;
@@ -259,9 +303,9 @@ export function Person({ kind, seated = false, mood, arm }: { kind: Kind; seated
   const foot = seated ? 0.31 : 0.03;
   return (
     <group ref={chest} position={[0, seated ? -0.02 : 0, 0]}>
-      {legs[pose].map((g, i) => <Part key={i} geo={g} color={carer ? "#5a3a63" : C.lilac} />)}
-      {[-1, 1].map((s) => <group key={s}><Part geo={shoe} color={carer ? C.white : C.brick} at={[s * 0.082, 0.035, foot]} size={[0.062, 0.062, 0.1]} />{carer && <mesh material={paint(C.gold)} position={[s * 0.082, 0.02, foot]} scale={[0.066, 0.03, 0.106]} geometry={ballGeo} />}</group>)}
-      <Part geo={carer ? tunic : dress} color={top} />
+      {legs[pose].map((g, i) => <Part key={i} geo={g} color={L.legs ?? (carer ? "#5a3a63" : C.lilac)} />)}
+      {[-1, 1].map((s) => <group key={s}><Part geo={shoe} color={kind === "mom" ? C.brick : kind === "renee" ? C.deep : C.white} at={[s * 0.082, 0.035, foot]} size={[0.062, 0.062, 0.1]} />{kind !== "mom" && kind !== "renee" && <mesh material={paint(C.gold)} position={[s * 0.082, 0.02, foot]} scale={[0.066, 0.03, 0.106]} geometry={ballGeo} />}</group>)}
+      <Part geo={kind === "mom" ? dress : tunic} color={top} />
       <mesh material={paint(L.skin)} position={[0, 0.89, 0]}><cylinderGeometry args={[0.052, 0.06, 0.1, 16]} /></mesh>
       {carer ? (
         <>
@@ -271,6 +315,15 @@ export function Person({ kind, seated = false, mood, arm }: { kind: Kind; seated
           <mesh material={paint(C.white)} position={[-0.075, 0.71, 0.137]} rotation={[-0.05, -0.5, 0]}><boxGeometry args={[0.07, 0.045, 0.012]} /></mesh>
           <mesh material={paint(C.gold)} position={[-0.078, 0.71, 0.144]} rotation={[-0.05, -0.5, 0]}><boxGeometry args={[0.045, 0.01, 0.01]} /></mesh>
           <mesh material={paint("#59306a")} position={[0, 0.5, 0.172]} rotation={[-0.2, 0, 0]}><boxGeometry args={[0.16, 0.1, 0.02]} /></mesh>
+        </>
+      ) : kind !== "mom" ? (
+        <>
+          <mesh material={paint(kind === "daniel" ? C.gold : C.cream)} position={[0, 0.852, 0.012]} rotation={[Math.PI / 2 - 0.2, 0, 0]}><torusGeometry args={[0.076, 0.026, 12, 28]} /></mesh>
+          {kind === "renee" ? (
+            <>{[0.72, 0.63].map((y) => <mesh key={y} geometry={ballGeo} material={paint(C.gold)} position={[0, y, 0.152]} scale={[0.017, 0.017, 0.01]} />)}<Part geo={ballGeo} color={C.gold} at={[0.085, 0.75, 0.125]} size={[0.024, 0.024, 0.012]} line={false} /></>
+          ) : (
+            <><mesh material={paint(C.white)} position={[-0.075, 0.71, 0.137]} rotation={[-0.05, -0.5, 0]}><boxGeometry args={[0.07, 0.045, 0.012]} /></mesh><mesh material={paint(C.brick)} position={[-0.078, 0.71, 0.144]} rotation={[-0.05, -0.5, 0]}><boxGeometry args={[0.045, 0.01, 0.01]} /></mesh></>
+          )}
         </>
       ) : (
         <>

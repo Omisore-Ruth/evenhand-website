@@ -14,6 +14,7 @@
   --color-rose: #f3d3cb;
   --color-brick: #c4472f;
   --color-leaf: #3f7565;
+  --color-mint: #cfe3da;
   --color-wall: #f6e4df;
   --color-floor: #c98f6b;
 
@@ -65,6 +66,21 @@
 .mk path { fill: none; stroke: var(--color-plum); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
 .mk .t { stroke: var(--mt, #f2a922); transform-box: fill-box; transform-origin: 50% 50%; transform: rotate(var(--a, 0deg)); transition: transform .8s var(--spring); }
 .wordmark:hover { --a: -14deg; }
+
+/* Map: the tiles are softened to sit with our colors. */
+.areamap { font: 16px/1.4 var(--font-sans); }
+.areamap .leaflet-tile-pane { filter: saturate(.75) sepia(.16) brightness(1.03); }
+.areamap .leaflet-control-attribution { font-size: 13px; }
+.areamap .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 42px; font-size: 24px; color: var(--color-plum); }
+.pin { display: block; transform-origin: 50% 100%; transition: transform .45s var(--spring); }
+.pin svg { display: block; width: 48px; height: 58px; overflow: visible; fill: var(--color-brick); stroke: var(--color-plum-deep); stroke-width: 3; stroke-linejoin: round; }
+.pin .roof, .pin .wall { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+.pin.on { transform: scale(1.35); }
+.pin.on svg { fill: var(--color-plum); }
+
+/* Scenes at the top of inner pages settle level, like the homepage. */
+.rise { transform-origin: 50% 100%; animation: rise .9s .1s var(--spring) backwards; }
+@keyframes rise { from { transform: rotate(-5deg) translateY(24px); } }
 
 /* Drawings */
 .steam { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; animation: steam 3s ease-in-out infinite; }

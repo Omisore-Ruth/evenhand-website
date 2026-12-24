@@ -37,6 +37,8 @@ npm run lint && npm run typecheck && npm run build
 | Homepage questions, steps to start care | `src/data/faqs.ts`, `src/data/steps.ts` |
 | Logo files | `public/brand` |
 | 3D house, people and scale | `src/components/three` (built from code, no model files) |
+| Pictures of the characters | `public/art`, made in `tools/studio` |
+| Map: towns, ZIP codes, reach | `src/data/locations.ts` |
 | Homepage look, drawings | `src/app/home.css`, `src/components/art` |
 | Photos, with source, licence and alt text | `src/data/images.ts` and `public/images` |
 | Colours, type and spacing | `src/app/globals.css` |
