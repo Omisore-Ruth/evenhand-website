@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { RoomScene, skies } from "@/components/art/RoomScene";
 import { WhoName } from "./who";
 
-const moments = [
+export const moments = [
   { time: "8:00", title: "Hello first", text: "Keys down, coat on the hook. Your caregiver asks how the night went before doing anything else." },
   { time: "8:20", title: "Washed and dressed", text: "In the order they like it, with the door closed and the towel warm. They pick the sweater." },
   { time: "9:00", title: "Breakfast, and the pill box", text: "Eggs, tea, and a reminder about the medicine that’s already set out." },

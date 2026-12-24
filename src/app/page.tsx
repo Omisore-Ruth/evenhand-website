@@ -4,10 +4,9 @@ import { Copy } from "@/components/Copy";
 import { FaqList } from "@/components/FaqList";
 import { CareFinder } from "@/components/home/CareFinder";
 import { FrontDoor } from "@/components/home/FrontDoor";
-import { Hero } from "@/components/home/Hero";
 import { HomeForm } from "@/components/home/HomeForm";
+import { Journey } from "@/components/home/Journey";
 import { LevelSteps } from "@/components/home/LevelSteps";
-import { MorningVisit } from "@/components/home/MorningVisit";
 import { WhoName, WhoProvider } from "@/components/home/who";
 import { WhoPays } from "@/components/home/WhoPays";
 import { JsonLd } from "@/components/JsonLd";
@@ -41,9 +40,8 @@ export default function Home() {
     <WhoProvider>
       <JsonLd data={businessSchema()} />
       <div className="home">
-        <Hero region={site.region} />
+        <Journey region={site.region} />
         <CareFinder />
-        <MorningVisit />
 
         <section>
           <div className="w">
@@ -66,10 +64,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section>
+        <section className="paying">
           <div className="w">
-            <h2>Who pays for what</h2>
-            <WhoPays payers={payers.map(({ id, name, yes, no }) => ({ id, name: id === "insurance" ? "Insurance" : name, yes, no }))} />
+            <div className="vh"><h2>Who carries the cost?</h2><p>Pull a card from the wallet and watch the scale.</p></div>
+            <WhoPays payers={payers.map(({ id, name, yes, no, carries }) => ({ id, name: id === "insurance" ? "Insurance" : name, yes, no, carries }))} />
             <p className="pn">Rules change, and plans differ. We check yours with you before care starts. <Link className="text-link" href="/paying-for-care">More about paying for care</Link></p>
           </div>
         </section>

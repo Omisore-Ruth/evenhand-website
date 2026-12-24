@@ -36,6 +36,7 @@ npm run lint && npm run typecheck && npm run build
 | Payment information | `src/data/payers.ts` |
 | Homepage questions, steps to start care | `src/data/faqs.ts`, `src/data/steps.ts` |
 | Logo files | `public/brand` |
+| 3D house, people and scale | `src/components/three` (built from code, no model files) |
 | Homepage look, drawings | `src/app/home.css`, `src/components/art` |
 | Photos, with source, licence and alt text | `src/data/images.ts` and `public/images` |
 | Colours, type and spacing | `src/app/globals.css` |
@@ -63,7 +64,7 @@ details search engines need to list it. Ask the client to have an employment law
 
 ## Built with
 
-Next.js, TypeScript, Tailwind CSS, shadcn/ui, React Hook Form, Zod and Lucide. No analytics or trackers.
+Next.js, TypeScript, Tailwind CSS, Three.js with React Three Fiber, shadcn/ui, React Hook Form, Zod and Lucide. No analytics or trackers.
 
 ## Copyright
 
